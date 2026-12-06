@@ -1,0 +1,26 @@
+svc_id,name,tier,owner_team,purpose
+svc_001,auth-service,1,team_identity,Issues and validates user and service authentication tokens
+svc_002,user-profile-service,2,team_identity,Stores customer profile data and preferences
+svc_003,api-gateway,1,team_platform,Routes external API traffic and enforces rate limits
+svc_004,payments-api,1,team_payments,Accepts and orchestrates customer payment requests
+svc_005,payments-gateway,2,team_payments,Connects to external payment processors and handles their webhooks
+svc_006,ledger-service,1,team_payments,Records double-entry financial transactions
+svc_007,fraud-detection,1,team_security,Scores transactions for fraud risk
+svc_008,order-service,1,team_commerce,Manages the order lifecycle from checkout to completion
+svc_009,cart-service,2,team_commerce,Maintains customer shopping carts
+svc_010,catalog-service,2,team_commerce,Serves product listings and pricing data
+svc_011,inventory-service,1,team_commerce,Tracks stock levels per warehouse
+svc_012,notification-service,2,team_platform,Sends email and push notifications triggered by events
+svc_013,email-sender,3,team_platform,Delivers outbound email through an external provider
+svc_014,search-service,2,team_data,Provides product and content search
+svc_015,recommendation-engine,3,team_data,Generates personalised product recommendations
+svc_016,analytics-pipeline,3,team_data,Runs nightly batch jobs that aggregate usage events
+svc_017,config-service,1,team_platform,Distributes runtime configuration to all services
+svc_018,secrets-vault,1,team_security,Stores and rotates credentials and encryption keys
+svc_019,audit-log-service,2,team_security,Keeps tamper-evident records of administrative actions
+svc_020,billing-service,2,team_payments,Produces recurring charges and billing schedules
+svc_021,invoice-generator,3,team_payments,Creates invoice documents for completed charges
+svc_022,shipping-service,2,team_commerce,Books carriers and tracks shipments
+svc_023,session-store,2,team_identity,Holds short-lived user session state
+svc_024,feature-flag-service,2,team_platform,Evaluates feature flags for other services
+svc_025,reporting-service,3,team_data,Builds scheduled business reports

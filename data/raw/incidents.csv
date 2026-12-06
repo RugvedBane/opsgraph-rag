@@ -1,0 +1,16 @@
+policy_id,title,text,access
+POL-001,Tier-1 release approval,Any release of a tier-1 service requires approval from the lead of the owning team and from the Platform Infrastructure on-call engineer.,general
+POL-002,Dependency impact approval,If a tier-1 dependency of a service has an active incident then any release of the dependent service additionally requires approval from the lead of the team that owns the affected dependency.,general
+POL-003,Release freeze,No production releases are allowed on Fridays after 15:00 IST except rollbacks.,general
+POL-004,Credential handling changes,Changes to how a service reads or stores credentials need sign-off from the Security & Compliance team.,general
+POL-005,Post-incident review,Every severity 1 incident requires a written post-incident review within 5 business days and the review is led by the team that resolved it.,general
+POL-006,Tier-2 release approval,A release of a tier-2 service requires approval from the lead of the owning team only.,general
+POL-007,Tier-3 release approval,A release of a tier-3 service requires approval from any senior engineer on the owning team.,general
+POL-008,Configuration service changes,Changes to config-service require two approvers from the Platform Infrastructure team.,general
+POL-009,Ledger change review,Changes to ledger-service require a finance-compliance review before release.,general
+POL-010,Emergency rollback,A rollback may proceed without approval while a severity 1 incident is active for the service.,general
+POL-011,On-call response times,Severity 1 incidents page the owning team within 5 minutes and severity 2 incidents page within 30 minutes while severity 3 incidents are handled in business hours.,general
+POL-012,Security incident disclosure,Security incidents are disclosed to affected customers within 72 hours of confirmation and the disclosure is approved by the head of Security & Compliance and by legal.,security_only
+POL-013,Fraud model thresholds,Transactions with a fraud score above 0.82 are blocked and scores between 0.60 and 0.82 go to manual review and the thresholds are reviewed quarterly.,security_only
+POL-014,Vault key rotation,Encryption keys in secrets-vault rotate every 60 days and service credentials rotate every 30 days.,security_only
+POL-015,Runbook upkeep,Every service owner must review and update the service runbook at least every 90 days.,general
