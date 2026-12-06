@@ -1,0 +1,321 @@
+{
+  "retriever": "hybrid",
+  "split": "dev",
+  "summary": {
+    "single_hop": {
+      "n": 8,
+      "recall@5": 0.0,
+      "mrr": 0.0
+    },
+    "ALL": {
+      "n": 21,
+      "recall@5": 0.0,
+      "mrr": 0.0
+    },
+    "multi_hop": {
+      "n": 10,
+      "recall@5": 0.0,
+      "mrr": 0.0
+    },
+    "permission_restricted": {
+      "n": 3,
+      "recall@5": 0.0,
+      "mrr": 0.0
+    }
+  },
+  "rows": [
+    {
+      "id": "q_001",
+      "type": "single_hop",
+      "subtype": "owner",
+      "recall": 0.0,
+      "rr": 0.0,
+      "retrieved": [
+        "doc_id"
+      ],
+      "gold": [
+        "own_021"
+      ]
+    },
+    {
+      "id": "q_003",
+      "type": "single_hop",
+      "subtype": "owner",
+      "recall": 0.0,
+      "rr": 0.0,
+      "retrieved": [
+        "doc_id"
+      ],
+      "gold": [
+        "own_001"
+      ]
+    },
+    {
+      "id": "q_006",
+      "type": "single_hop",
+      "subtype": "owner",
+      "recall": 0.0,
+      "rr": 0.0,
+      "retrieved": [
+        "doc_id"
+      ],
+      "gold": [
+        "own_025"
+      ]
+    },
+    {
+      "id": "q_007",
+      "type": "single_hop",
+      "subtype": "direct_deps",
+      "recall": 0.0,
+      "rr": 0.0,
+      "retrieved": [
+        "doc_id"
+      ],
+      "gold": [
+        "sd_002"
+      ]
+    },
+    {
+      "id": "q_009",
+      "type": "single_hop",
+      "subtype": "direct_deps",
+      "recall": 0.0,
+      "rr": 0.0,
+      "retrieved": [
+        "doc_id"
+      ],
+      "gold": [
+        "sd_020"
+      ]
+    },
+    {
+      "id": "q_011",
+      "type": "single_hop",
+      "subtype": "incident_cause",
+      "recall": 0.0,
+      "rr": 0.0,
+      "retrieved": [
+        "doc_id"
+      ],
+      "gold": [
+        "inc_101"
+      ]
+    },
+    {
+      "id": "q_013",
+      "type": "single_hop",
+      "subtype": "incident_cause",
+      "recall": 0.0,
+      "rr": 0.0,
+      "retrieved": [
+        "doc_id"
+      ],
+      "gold": [
+        "inc_116"
+      ]
+    },
+    {
+      "id": "q_015",
+      "type": "single_hop",
+      "subtype": "policy",
+      "recall": 0.0,
+      "rr": 0.0,
+      "retrieved": [
+        "doc_id"
+      ],
+      "gold": [
+        "pol_008"
+      ]
+    },
+    {
+      "id": "q_017",
+      "type": "multi_hop",
+      "subtype": "dependency_approval",
+      "recall": 0.0,
+      "rr": 0.0,
+      "retrieved": [
+        "doc_id"
+      ],
+      "gold": [
+        "sd_004",
+        "own_007",
+        "pol_002"
+      ]
+    },
+    {
+      "id": "q_018",
+      "type": "multi_hop",
+      "subtype": "dependency_approval",
+      "recall": 0.0,
+      "rr": 0.0,
+      "retrieved": [
+        "doc_id"
+      ],
+      "gold": [
+        "sd_001",
+        "own_018",
+        "pol_002"
+      ]
+    },
+    {
+      "id": "q_022",
+      "type": "multi_hop",
+      "subtype": "dependency_approval",
+      "recall": 0.0,
+      "rr": 0.0,
+      "retrieved": [
+        "doc_id"
+      ],
+      "gold": [
+        "sd_011",
+        "own_017",
+        "pol_002"
+      ]
+    },
+    {
+      "id": "q_023",
+      "type": "multi_hop",
+      "subtype": "latest_incident_resolver",
+      "recall": 0.0,
+      "rr": 0.0,
+      "retrieved": [
+        "doc_id"
+      ],
+      "gold": [
+        "inc_103",
+        "inc_110"
+      ]
+    },
+    {
+      "id": "q_024",
+      "type": "multi_hop",
+      "subtype": "latest_incident_resolver",
+      "recall": 0.0,
+      "rr": 0.0,
+      "retrieved": [
+        "doc_id"
+      ],
+      "gold": [
+        "inc_105",
+        "inc_118"
+      ]
+    },
+    {
+      "id": "q_026",
+      "type": "multi_hop",
+      "subtype": "latest_incident_resolver",
+      "recall": 0.0,
+      "rr": 0.0,
+      "retrieved": [
+        "doc_id"
+      ],
+      "gold": [
+        "inc_101",
+        "inc_109"
+      ]
+    },
+    {
+      "id": "q_028",
+      "type": "multi_hop",
+      "subtype": "transitive_dependency",
+      "recall": 0.0,
+      "rr": 0.0,
+      "retrieved": [
+        "doc_id"
+      ],
+      "gold": [
+        "sd_020",
+        "sd_004",
+        "sd_006"
+      ]
+    },
+    {
+      "id": "q_031",
+      "type": "multi_hop",
+      "subtype": "transitive_dependency",
+      "recall": 0.0,
+      "rr": 0.0,
+      "retrieved": [
+        "doc_id"
+      ],
+      "gold": [
+        "sd_003",
+        "sd_001"
+      ]
+    },
+    {
+      "id": "q_033",
+      "type": "multi_hop",
+      "subtype": "blast_radius",
+      "recall": 0.0,
+      "rr": 0.0,
+      "retrieved": [
+        "doc_id"
+      ],
+      "gold": [
+        "sd_008",
+        "sd_022",
+        "own_008",
+        "own_022"
+      ]
+    },
+    {
+      "id": "q_034",
+      "type": "multi_hop",
+      "subtype": "blast_radius",
+      "recall": 0.0,
+      "rr": 0.0,
+      "retrieved": [
+        "doc_id"
+      ],
+      "gold": [
+        "sd_004",
+        "sd_002",
+        "sd_003",
+        "own_004",
+        "own_002",
+        "own_003"
+      ]
+    },
+    {
+      "id": "q_049",
+      "type": "permission_restricted",
+      "subtype": "restricted",
+      "recall": 0.0,
+      "rr": 0.0,
+      "retrieved": [
+        "doc_id"
+      ],
+      "gold": [
+        "pol_014"
+      ]
+    },
+    {
+      "id": "q_051",
+      "type": "permission_restricted",
+      "subtype": "restricted",
+      "recall": 0.0,
+      "rr": 0.0,
+      "retrieved": [
+        "doc_id"
+      ],
+      "gold": [
+        "pol_013"
+      ]
+    },
+    {
+      "id": "q_053",
+      "type": "permission_restricted",
+      "subtype": "restricted",
+      "recall": 0.0,
+      "rr": 0.0,
+      "retrieved": [
+        "doc_id"
+      ],
+      "gold": [
+        "inc_108"
+      ]
+    }
+  ]
+}
