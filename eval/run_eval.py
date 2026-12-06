@@ -2,10 +2,13 @@ import json
 from collections import defaultdict
 from datetime import datetime
 
+import sys
 from opsgraph.config import RESULTS_DIR, TOP_K
 from metrics import recall_at_k, reciprocal_rank
 from opsgraph.ingest import load_corpus, load_questions
 from opsgraph.retrieval.dense import DenseRetriever
+from opsgraph.retrieval.sparse import SparseRetriever
+from opsgraph.retrieval.hybrid import HybridRetriever
 
 def run(retriever, split='dev'):
 
@@ -40,16 +43,19 @@ def summarize(rows):
         }
     return summary
 
-if __name__ == '__main__':
-    retriever = DenseRetriever(load_corpus())
+RETRIEVERS = {"dense": DenseRetriever, "sparse": SparseRetriever, "hybrid": HybridRetriever}
+
+if __name__ == "__main__":
+    name = sys.argv[1] if len(sys.argv) > 1 else "dense"
+    retriever = RETRIEVERS[name](load_corpus())
     rows = run(retriever)
     summary = summarize(rows)
 
-    for name, s in summary.items():
-        print(f"{name:22} n={s['n']:2} recall@5={s['recall@5']:.2f} mrr={s['mrr']:.2f}")
+    for group, s in summary.items():
+        print(f"{group:22} n={s['n']:2}  recall@5={s['recall@5']:.2f}  mrr={s['mrr']:.2f}")
 
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
-    out = RESULTS_DIR / f'{retriever.name}_{datetime.now():%Y%m%d_%H%M}.json'
+    out = RESULTS_DIR / f"{retriever.name}_{datetime.now():%Y%m%d_%H%M}.json"
     out.write_text(json.dumps({"retriever": retriever.name, "split": "dev",
                                "summary": summary, "rows": rows}, indent=2))
-    print('saved', out)
+    print("saved", out)
