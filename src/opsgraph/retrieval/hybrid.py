@@ -1,5 +1,6 @@
 from opsgraph.retrieval.dense import DenseRetriever
 from opsgraph.retrieval.sparse import SparseRetriever
+from opsgraph.access import ROLE_ACCESS, allowed_doc_ids
 from opsgraph.retrieval.fusion import rrf
 
 
@@ -13,13 +14,18 @@ class HybridRetriever:
         self.status_by_id = {d['id']: d['status'] for d in docs}
         self.exclude_superseded = exclude_superseded
         self.name = 'hybrid_clean' if exclude_superseded else 'hybrid'
+        self.allowed = {role: allowed_doc_ids(docs, role) for role in ROLE_ACCESS}
 
-    def search(self, query, k=5):
+    def search(self, query, k=5, role='engineer'):
         dense_results = self.dense.search(query, k=self.pool)
         sparse_results = self.sparse.search(query, k=self.pool)
+        allowed = self.allowed[role]
 
         dense_ids = [doc_id for doc_id, _ in dense_results]
         sparse_ids = [doc_id for doc_id, _ in sparse_results]
+
+        dense_ids = [i for i in dense_ids if i in allowed]
+        sparse_ids = [i for i in sparse_ids if i in allowed]
 
         if self.exclude_superseded:
             dense_ids = [i for i in dense_ids if self.status_by_id[i] != 'superseded']
@@ -34,6 +40,8 @@ if __name__ == "__main__":
     docs = load_corpus()
     titles = {d["id"]: d["title"] for d in docs}
     retriever = HybridRetriever(docs)
-    print(retriever.search("Which team owns auth-service?"))
-    for doc_id, score in retriever.search("What was the root cause of INC-108?"):
-        print(f"{score:.4f}  {doc_id:10}  {titles[doc_id]}")
+    q = "What was the root cause of INC-108?"
+    for role in ["engineer", "security"]:
+        print(f"\n{role}:")
+        for doc_id, score in retriever.search(q, role=role):
+            print(f"  {score:.4f}  {doc_id:10}  {titles[doc_id]}")
