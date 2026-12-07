@@ -4,12 +4,15 @@ from opsgraph.retrieval.fusion import rrf
 
 
 class HybridRetriever:
-    name = "hybrid"
+    
 
-    def __init__(self, docs, pool=20):
+    def __init__(self, docs, pool=20, exclude_superseded=False):
         self.dense = DenseRetriever(docs)
         self.sparse = SparseRetriever(docs)
         self.pool = pool
+        self.status_by_id = {d['id']: d['status'] for d in docs}
+        self.exclude_superseded = exclude_superseded
+        self.name = 'hybrid_clean' if exclude_superseded else 'hybrid'
 
     def search(self, query, k=5):
         dense_results = self.dense.search(query, k=self.pool)
@@ -17,6 +20,10 @@ class HybridRetriever:
 
         dense_ids = [doc_id for doc_id, _ in dense_results]
         sparse_ids = [doc_id for doc_id, _ in sparse_results]
+
+        if self.exclude_superseded:
+            dense_ids = [i for i in dense_ids if self.status_by_id[i] != 'superseded']
+            sparse_ids = [i for i in sparse_ids if self.status_by_id[i] != 'superseded']
 
         fused = rrf([dense_ids, sparse_ids])
         return fused[:k]
