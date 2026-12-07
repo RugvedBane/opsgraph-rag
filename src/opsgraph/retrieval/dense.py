@@ -1,5 +1,6 @@
 import faiss
 import numpy as np
+import sys
 from sentence_transformers import SentenceTransformer
 
 from opsgraph.config import EMBED_MODEL
@@ -19,12 +20,14 @@ class DenseRetriever:
         self.index.add(np.asarray(vectors, dtype='float32'))
 
 
-    def search(self, query, k=5):
+    def search(self, query, k=5, role=None):
         q = self.model.encode([query], normalize_embeddings=True)
         scores, positions = self.index.search(np.asarray(q, dtype='float32'), k)
         return [(self.doc_ids[i], float(s)) for i, s in zip(positions[0], scores[0])]
 
+
 if __name__ == '__main__':
+
     docs = load_corpus()
     titles = {d['id']: d['title'] for d in docs}
     retriever = DenseRetriever(docs)
