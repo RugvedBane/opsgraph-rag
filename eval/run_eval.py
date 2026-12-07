@@ -43,7 +43,12 @@ def summarize(rows):
         }
     return summary
 
-RETRIEVERS = {"dense": DenseRetriever, "sparse": SparseRetriever, "hybrid": HybridRetriever}
+RETRIEVERS = {"dense": DenseRetriever, 
+              "sparse": SparseRetriever, 
+              "hybrid": HybridRetriever,
+              'hybrid_clean': lambda docs: HybridRetriever(docs, exclude_superseded=True)
+
+}
 
 if __name__ == "__main__":
     name = sys.argv[1] if len(sys.argv) > 1 else "dense"
