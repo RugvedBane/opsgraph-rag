@@ -15,7 +15,7 @@ def run(retriever, split='dev'):
     questions = [q for q in load_questions(split) if q['gold_doc_ids']]
     rows = []
     for q in questions:
-        results = retriever.search(q['question'], k=TOP_K)
+        results = retriever.search(q['question'], k=TOP_K, role=q["role"])
         retrieved = [doc_id for doc_id, score in results]
         rows.append({
             "id": q["id"],
@@ -43,11 +43,21 @@ def summarize(rows):
         }
     return summary
 
+def leak_check(retriever, split='dev'):
+    questions = [q for q in load_questions(split) if q['forbidden_doc_ids']]
+    leaked = 0
+    for q in questions:
+        results = retriever.search(q['question'], k=TOP_K, role='engineer')
+        retrieved = [doc_id for doc_id, score in results]
+        if set(retrieved) & set(q["forbidden_doc_ids"]):
+            leaked += 1
+
+    return leaked, len(questions)
+
 RETRIEVERS = {"dense": DenseRetriever, 
               "sparse": SparseRetriever, 
               "hybrid": HybridRetriever,
               'hybrid_clean': lambda docs: HybridRetriever(docs, exclude_superseded=True)
-
 }
 
 if __name__ == "__main__":
@@ -55,6 +65,8 @@ if __name__ == "__main__":
     retriever = RETRIEVERS[name](load_corpus())
     rows = run(retriever)
     summary = summarize(rows)
+    leaked, total = leak_check(retriever)
+    print(f"unauthorized exposure: {leaked} of {total} questions")
 
     for group, s in summary.items():
         print(f"{group:22} n={s['n']:2}  recall@5={s['recall@5']:.2f}  mrr={s['mrr']:.2f}")
@@ -62,5 +74,5 @@ if __name__ == "__main__":
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     out = RESULTS_DIR / f"{retriever.name}_{datetime.now():%Y%m%d_%H%M}.json"
     out.write_text(json.dumps({"retriever": retriever.name, "split": "dev",
-                               "summary": summary, "rows": rows}, indent=2))
+                               "summary": summary, "rows": rows, "leaks": {"leaked": leaked, "checked": total},}, indent=2))
     print("saved", out)
