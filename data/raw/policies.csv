@@ -1,26 +1,16 @@
-svc_id,name,tier,owner_team,purpose
-svc_001,auth-service,1,team_identity,Issues and validates user and service authentication tokens
-svc_002,user-profile-service,2,team_identity,Stores customer profile data and preferences
-svc_003,api-gateway,1,team_platform,Routes external API traffic and enforces rate limits
-svc_004,payments-api,1,team_payments,Accepts and orchestrates customer payment requests
-svc_005,payments-gateway,2,team_payments,Connects to external payment processors and handles their webhooks
-svc_006,ledger-service,1,team_payments,Records double-entry financial transactions
-svc_007,fraud-detection,1,team_security,Scores transactions for fraud risk
-svc_008,order-service,1,team_commerce,Manages the order lifecycle from checkout to completion
-svc_009,cart-service,2,team_commerce,Maintains customer shopping carts
-svc_010,catalog-service,2,team_commerce,Serves product listings and pricing data
-svc_011,inventory-service,1,team_commerce,Tracks stock levels per warehouse
-svc_012,notification-service,2,team_platform,Sends email and push notifications triggered by events
-svc_013,email-sender,3,team_platform,Delivers outbound email through an external provider
-svc_014,search-service,2,team_data,Provides product and content search
-svc_015,recommendation-engine,3,team_data,Generates personalised product recommendations
-svc_016,analytics-pipeline,3,team_data,Runs nightly batch jobs that aggregate usage events
-svc_017,config-service,1,team_platform,Distributes runtime configuration to all services
-svc_018,secrets-vault,1,team_security,Stores and rotates credentials and encryption keys
-svc_019,audit-log-service,2,team_security,Keeps tamper-evident records of administrative actions
-svc_020,billing-service,2,team_payments,Produces recurring charges and billing schedules
-svc_021,invoice-generator,3,team_payments,Creates invoice documents for completed charges
-svc_022,shipping-service,2,team_commerce,Books carriers and tracks shipments
-svc_023,session-store,2,team_identity,Holds short-lived user session state
-svc_024,feature-flag-service,2,team_platform,Evaluates feature flags for other services
-svc_025,reporting-service,3,team_data,Builds scheduled business reports
+policy_id,title,text,access
+POL-001,Tier-1 release approval,Any release of a tier-1 service requires approval from the lead of the owning team and from the Platform Infrastructure on-call engineer.,general
+POL-002,Dependency impact approval,If a tier-1 dependency of a service has an active incident then any release of the dependent service additionally requires approval from the lead of the team that owns the affected dependency.,general
+POL-003,Release freeze,No production releases are allowed on Fridays after 15:00 IST except rollbacks.,general
+POL-004,Credential handling changes,Changes to how a service reads or stores credentials need sign-off from the Security & Compliance team.,general
+POL-005,Post-incident review,Every severity 1 incident requires a written post-incident review within 5 business days and the review is led by the team that resolved it.,general
+POL-006,Tier-2 release approval,A release of a tier-2 service requires approval from the lead of the owning team only.,general
+POL-007,Tier-3 release approval,A release of a tier-3 service requires approval from any senior engineer on the owning team.,general
+POL-008,Configuration service changes,Changes to config-service require two approvers from the Platform Infrastructure team.,general
+POL-009,Ledger change review,Changes to ledger-service require a finance-compliance review before release.,general
+POL-010,Emergency rollback,A rollback may proceed without approval while a severity 1 incident is active for the service.,general
+POL-011,On-call response times,Severity 1 incidents page the owning team within 5 minutes and severity 2 incidents page within 30 minutes while severity 3 incidents are handled in business hours.,general
+POL-012,Security incident disclosure,Security incidents are disclosed to affected customers within 72 hours of confirmation and the disclosure is approved by the head of Security & Compliance and by legal.,security_only
+POL-013,Fraud model thresholds,Transactions with a fraud score above 0.82 are blocked and scores between 0.60 and 0.82 go to manual review and the thresholds are reviewed quarterly.,security_only
+POL-014,Vault key rotation,Encryption keys in secrets-vault rotate every 60 days and service credentials rotate every 30 days.,security_only
+POL-015,Runbook upkeep,Every service owner must review and update the service runbook at least every 90 days.,general

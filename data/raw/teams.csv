@@ -1,21 +1,7 @@
-inc_id,date,primary_service,also_affected,root_cause,severity,resolved_by,access
-INC-101,2026-01-14,svc_001,svc_003;svc_002,A token cache expiry bug caused valid tokens to be rejected,1,team_identity,general
-INC-102,2026-01-29,svc_004,svc_008,The database connection pool was exhausted during a traffic spike,1,team_payments,general
-INC-103,2026-02-10,svc_017,svc_001;svc_011;svc_014,A malformed configuration push was distributed to all consumers,1,team_platform,general
-INC-104,2026-02-23,svc_007,svc_004,The fraud scoring model timed out under load,2,team_security,security_only
-INC-105,2026-03-05,svc_012,svc_022,A message queue backlog delayed notification delivery,3,team_platform,general
-INC-106,2026-03-18,svc_006,svc_004;svc_020,Retry logic produced duplicate ledger postings,1,team_payments,general
-INC-107,2026-03-30,svc_014,svc_010,Search index corruption followed a failed reindex,2,team_data,general
-INC-108,2026-04-12,svc_018,svc_004;svc_001;svc_007,An expired TLS certificate blocked secret retrieval,1,team_security,security_only
-INC-109,2026-04-25,svc_023,svc_009;svc_002,Aggressive memory eviction dropped active sessions,2,team_identity,general
-INC-110,2026-05-07,svc_011,svc_008,Stale stock counts caused overselling,2,team_commerce,general
-INC-111,2026-05-20,svc_013,svc_021;svc_012,The email provider enforced a rate limit on bulk sends,3,team_platform,general
-INC-112,2026-06-02,svc_003,,A rate limit rule was misconfigured and blocked legitimate clients,2,team_platform,general
-INC-113,2026-06-16,svc_016,svc_015;svc_025;svc_007,The nightly batch job finished late after a schema change,3,team_data,general
-INC-114,2026-07-01,svc_005,,Webhook signature validation mismatch rejected valid processor callbacks,2,team_payments,general
-INC-115,2026-07-14,svc_001,svc_004;svc_008,A password hash migration doubled login latency,2,team_identity,general
-INC-116,2026-07-28,svc_019,svc_006,The audit log volume filled its disk,3,team_security,general
-INC-117,2026-08-11,svc_024,svc_012;svc_003,A flag evaluation loop consumed excess CPU,2,team_platform,general
-INC-118,2026-08-25,svc_008,svc_022,Duplicate order events were published after a retry,2,team_commerce,general
-INC-119,2026-09-09,svc_020,svc_021,A tax rounding error produced incorrect invoice totals,3,team_payments,general
-INC-120,2026-09-22,svc_009,,A stale price cache showed outdated cart prices,3,team_commerce,general
+team_id,name,lead,channel,charter
+team_identity,Identity & Access,Meera Kapoor,#team-identity,Owns authentication and user session systems
+team_payments,Payments,Arjun Rao,#team-payments,Owns money movement and financial record keeping
+team_platform,Platform Infrastructure,Sana Iyer,#team-platform,Owns shared infrastructure and developer tooling
+team_data,Data & Analytics,Dev Malhotra,#team-data,Owns data pipelines search and reporting
+team_commerce,Commerce,Riya Nair,#team-commerce,Owns the shopping experience from catalog to delivery
+team_security,Security & Compliance,Karan Bhatt,#team-security,Owns credentials fraud controls and audit trails
