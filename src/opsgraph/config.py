@@ -7,5 +7,8 @@ EVAL_DIR = DATA_DIR / "eval"
 RESULTS_DIR = ROOT / "eval" / "results"
 ARTIFACTS_DIR = ROOT / "artifacts"
 
+from dotenv import load_dotenv
+load_dotenv(ROOT / ".env")
+
 EMBED_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
 TOP_K = 5
