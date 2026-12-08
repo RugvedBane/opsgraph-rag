@@ -4,3 +4,4 @@ __pycache__/
 artifacts/
 *.faiss
 .ipynb_checkpoints/
+src/opsgraph.egg-info/
