@@ -57,7 +57,8 @@ def leak_check(retriever, split='dev'):
 RETRIEVERS = {"dense": DenseRetriever, 
               "sparse": SparseRetriever, 
               "hybrid": HybridRetriever,
-              'hybrid_clean': lambda docs: HybridRetriever(docs, exclude_superseded=True)
+              'hybrid_clean': lambda docs: HybridRetriever(docs, exclude_superseded=True),
+              "hybrid_graph": lambda docs: HybridRetriever(docs, exclude_superseded=True, use_graph=True),
 }
 
 if __name__ == "__main__":

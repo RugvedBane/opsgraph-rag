@@ -1,5 +1,6 @@
 from opsgraph.retrieval.dense import DenseRetriever
 from opsgraph.retrieval.sparse import SparseRetriever
+from opsgraph.retrieval.graph_retriever import GraphRetriever
 from opsgraph.access import ROLE_ACCESS, allowed_doc_ids
 from opsgraph.retrieval.fusion import rrf
 
@@ -7,14 +8,21 @@ from opsgraph.retrieval.fusion import rrf
 class HybridRetriever:
     
 
-    def __init__(self, docs, pool=20, exclude_superseded=False):
+    def __init__(self, docs, pool=20, exclude_superseded=False, use_graph=False):
         self.dense = DenseRetriever(docs)
         self.sparse = SparseRetriever(docs)
         self.pool = pool
         self.status_by_id = {d['id']: d['status'] for d in docs}
         self.exclude_superseded = exclude_superseded
-        self.name = 'hybrid_clean' if exclude_superseded else 'hybrid'
+        if use_graph:
+            self.name = 'hybrid_graph'
+        elif exclude_superseded:
+            self.name = 'hybrid_clean'
+        else:
+            self.name = 'hybrid'
         self.allowed = {role: allowed_doc_ids(docs, role) for role in ROLE_ACCESS}
+        self.use_graph = use_graph
+        self.graph = GraphRetriever() if use_graph else None
 
     def search(self, query, k=5, role='engineer'):
         dense_results = self.dense.search(query, k=self.pool)
@@ -27,11 +35,21 @@ class HybridRetriever:
         dense_ids = [i for i in dense_ids if i in allowed]
         sparse_ids = [i for i in sparse_ids if i in allowed]
 
+        graph_ids = []
+        if self.use_graph:
+            entities  = self.graph.find_entities(query)
+            hops = self.graph.walk(entities)
+            sorted_hop = sorted(hops, key=hops.get)
+            graph_ids = sorted_hop[:self.pool]
+
+        graph_ids = [i for i in graph_ids if i in allowed]
+
         if self.exclude_superseded:
             dense_ids = [i for i in dense_ids if self.status_by_id[i] != 'superseded']
             sparse_ids = [i for i in sparse_ids if self.status_by_id[i] != 'superseded']
+            graph_ids = [i for i in graph_ids if self.status_by_id[i] != 'superseded']
 
-        fused = rrf([dense_ids, sparse_ids])
+        fused = rrf([dense_ids, sparse_ids, graph_ids])
         return fused[:k]
     
 
