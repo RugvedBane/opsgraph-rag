@@ -2,3 +2,6 @@ sentence-transformers
 faiss-cpu
 numpy
 rank-bm25
+networkx
+python-dotenv
+requests
