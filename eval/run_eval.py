@@ -9,7 +9,7 @@ from opsgraph.ingest import load_corpus, load_questions
 from opsgraph.retrieval.dense import DenseRetriever
 from opsgraph.retrieval.sparse import SparseRetriever
 from opsgraph.retrieval.hybrid import HybridRetriever
-from opsgraph.retrieval.router import rule_router
+from opsgraph.retrieval.router import rule_router, llm_router
 
 def run(retriever, split='dev'):
 
@@ -61,6 +61,7 @@ RETRIEVERS = {"dense": DenseRetriever,
               'hybrid_clean': lambda docs: HybridRetriever(docs, exclude_superseded=True),
               "hybrid_graph": lambda docs: HybridRetriever(docs, exclude_superseded=True, use_graph=True),
               "hybrid_rule": lambda docs: HybridRetriever(docs, exclude_superseded=True, use_graph=True, router=rule_router, name="hybrid_rule"),
+              "hybrid_llm": lambda docs: HybridRetriever(docs, exclude_superseded=True, use_graph=True, router=llm_router, name="hybrid_llm"),
 }
 
 if __name__ == "__main__":
