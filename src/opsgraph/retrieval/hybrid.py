@@ -8,7 +8,7 @@ from opsgraph.retrieval.fusion import rrf
 class HybridRetriever:
     
 
-    def __init__(self, docs, pool=20, exclude_superseded=False, use_graph=False):
+    def __init__(self, docs, pool=20, exclude_superseded=False, use_graph=False, router=None, name=None):
         self.dense = DenseRetriever(docs)
         self.sparse = SparseRetriever(docs)
         self.pool = pool
@@ -20,6 +20,9 @@ class HybridRetriever:
             self.name = 'hybrid_clean'
         else:
             self.name = 'hybrid'
+        self.router = router
+        if name:
+            self.name = name
         self.allowed = {role: allowed_doc_ids(docs, role) for role in ROLE_ACCESS}
         self.use_graph = use_graph
         self.graph = GraphRetriever() if use_graph else None
@@ -38,9 +41,10 @@ class HybridRetriever:
         graph_ids = []
         if self.use_graph:
             entities  = self.graph.find_entities(query)
-            hops = self.graph.walk(entities)
-            sorted_hop = sorted(hops, key=hops.get)
-            graph_ids = sorted_hop[:self.pool]
+            if self.router is None or self.router(query, entities):
+                hops = self.graph.walk(entities)
+                sorted_hop = sorted(hops, key=hops.get)
+                graph_ids = sorted_hop[:self.pool]
 
         graph_ids = [i for i in graph_ids if i in allowed]
 
