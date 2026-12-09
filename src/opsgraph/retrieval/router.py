@@ -3,6 +3,7 @@ import json
 import requests
 
 from opsgraph.config import ARTIFACTS_DIR
+from opsgraph.llm import ask_groq
 
 CACHE_PATH = ARTIFACTS_DIR / 'router_cache.json'
 
@@ -11,17 +12,6 @@ CUES = ["depend", "fail", "impact", "affect", "downstream", "upstream", "indirec
 def rule_router(query, entities):
     q = query.lower()
     return len(entities) >=2 or any(cue in q for cue in CUES)
-
-def ask_groq(prompt):
-    r = requests.post(
-        "https://api.groq.com/openai/v1/chat/completions",
-        headers={"Authorization": f"Bearer {os.environ['GROQ_API_KEY']}"},
-        json={"model": "openai/gpt-oss-120b", "temperature": 0,
-              "messages": [{"role": "user", "content": prompt}]},
-        timeout=30,
-    )
-    r.raise_for_status()
-    return r.json()["choices"][0]["message"]["content"]
 
 
 def llm_router(query, entities):

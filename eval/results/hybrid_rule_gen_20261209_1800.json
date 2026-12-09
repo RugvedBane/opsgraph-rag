@@ -1,0 +1,1119 @@
+{
+  "retriever": "hybrid_rule",
+  "split": "dev",
+  "mode": "generation",
+  "summary": {
+    "single_hop": {
+      "n": 8,
+      "n_answerable": 8,
+      "n_unanswerable": 0,
+      "recall@5": 1.0,
+      "mrr": 0.9375,
+      "answer_correct": 1.0,
+      "false_abstain": 0.0,
+      "correct_abstain": null,
+      "cite_valid": 1.0,
+      "cite_hit": 1.0,
+      "leaks": 0
+    },
+    "ALL": {
+      "n": 30,
+      "n_answerable": 21,
+      "n_unanswerable": 9,
+      "recall@5": 0.853174603174603,
+      "mrr": 0.8282312925170068,
+      "answer_correct": 0.8571428571428571,
+      "false_abstain": 0.14285714285714285,
+      "correct_abstain": 1.0,
+      "cite_valid": 1.0,
+      "cite_hit": 0.8571428571428571,
+      "leaks": 0
+    },
+    "multi_hop": {
+      "n": 10,
+      "n_answerable": 10,
+      "n_unanswerable": 0,
+      "recall@5": 0.6916666666666667,
+      "mrr": 0.7392857142857143,
+      "answer_correct": 0.7,
+      "false_abstain": 0.3,
+      "correct_abstain": null,
+      "cite_valid": 1.0,
+      "cite_hit": 0.7,
+      "leaks": 0
+    },
+    "unanswerable": {
+      "n": 6,
+      "n_answerable": 0,
+      "n_unanswerable": 6,
+      "recall@5": null,
+      "mrr": null,
+      "answer_correct": null,
+      "false_abstain": null,
+      "correct_abstain": 1.0,
+      "cite_valid": null,
+      "cite_hit": null,
+      "leaks": 0
+    },
+    "permission_restricted": {
+      "n": 6,
+      "n_answerable": 3,
+      "n_unanswerable": 3,
+      "recall@5": 1.0,
+      "mrr": 0.8333333333333334,
+      "answer_correct": 1.0,
+      "false_abstain": 0.0,
+      "correct_abstain": 1.0,
+      "cite_valid": 1.0,
+      "cite_hit": 1.0,
+      "leaks": 0
+    }
+  },
+  "rows": [
+    {
+      "id": "q_001",
+      "type": "single_hop",
+      "subtype": "owner",
+      "role": "engineer",
+      "answerable": true,
+      "question": "Which team owns invoice-generator?",
+      "gold_answer": "Payments",
+      "answer": "Payments (team_payments) [own_021]",
+      "abstained": false,
+      "correct": true,
+      "false_abstain": false,
+      "correct_abstain": false,
+      "cite_valid": true,
+      "cite_hit": true,
+      "leak": false,
+      "recall": 1.0,
+      "rr": 1.0,
+      "retrieved": [
+        "own_021",
+        "rb_021",
+        "sd_021",
+        "own_008",
+        "own_011",
+        "own_006",
+        "own_010",
+        "inc_119"
+      ],
+      "citations": [
+        "own_021"
+      ],
+      "gold": [
+        "own_021"
+      ]
+    },
+    {
+      "id": "q_003",
+      "type": "single_hop",
+      "subtype": "owner",
+      "role": "engineer",
+      "answerable": true,
+      "question": "Which team owns auth-service?",
+      "gold_answer": "Identity & Access",
+      "answer": "The Identity & Access team owns auth-service. [own_001]",
+      "abstained": false,
+      "correct": true,
+      "false_abstain": false,
+      "correct_abstain": false,
+      "cite_valid": true,
+      "cite_hit": true,
+      "leak": false,
+      "recall": 1.0,
+      "rr": 0.5,
+      "retrieved": [
+        "th_identity",
+        "own_001",
+        "rb_001",
+        "sd_001",
+        "th_security",
+        "th_data",
+        "own_019",
+        "th_payments"
+      ],
+      "citations": [
+        "own_001"
+      ],
+      "gold": [
+        "own_001"
+      ]
+    },
+    {
+      "id": "q_006",
+      "type": "single_hop",
+      "subtype": "owner",
+      "role": "engineer",
+      "answerable": true,
+      "question": "Which team owns reporting-service?",
+      "gold_answer": "Data & Analytics",
+      "answer": "Data & Analytics (team_data) [own_025]",
+      "abstained": false,
+      "correct": true,
+      "false_abstain": false,
+      "correct_abstain": false,
+      "cite_valid": true,
+      "cite_hit": true,
+      "leak": false,
+      "recall": 1.0,
+      "rr": 1.0,
+      "retrieved": [
+        "own_025",
+        "sd_025",
+        "rb_025",
+        "th_data",
+        "own_008",
+        "own_010",
+        "own_006",
+        "own_011"
+      ],
+      "citations": [
+        "own_025"
+      ],
+      "gold": [
+        "own_025"
+      ]
+    },
+    {
+      "id": "q_007",
+      "type": "single_hop",
+      "subtype": "direct_deps",
+      "role": "engineer",
+      "answerable": true,
+      "question": "Which services does user-profile-service directly depend on?",
+      "gold_answer": [
+        "auth-service",
+        "session-store"
+      ],
+      "answer": "auth-service (svc_001), session-store (svc_023) [sd_002]",
+      "abstained": false,
+      "correct": true,
+      "false_abstain": false,
+      "correct_abstain": false,
+      "cite_valid": true,
+      "cite_hit": true,
+      "leak": false,
+      "recall": 1.0,
+      "rr": 1.0,
+      "retrieved": [
+        "sd_002",
+        "own_002",
+        "inc_101",
+        "inc_109",
+        "sd_001",
+        "sd_003",
+        "sd_023",
+        "sd_009"
+      ],
+      "citations": [
+        "sd_002"
+      ],
+      "gold": [
+        "sd_002"
+      ]
+    },
+    {
+      "id": "q_009",
+      "type": "single_hop",
+      "subtype": "direct_deps",
+      "role": "engineer",
+      "answerable": true,
+      "question": "Which services does billing-service directly depend on?",
+      "gold_answer": [
+        "invoice-generator",
+        "payments-api"
+      ],
+      "answer": "billing-service directly depends on payments-api (svc_004) and invoice-generator (svc_021) [sd_020].",
+      "abstained": false,
+      "correct": true,
+      "false_abstain": false,
+      "correct_abstain": false,
+      "cite_valid": true,
+      "cite_hit": true,
+      "leak": false,
+      "recall": 1.0,
+      "rr": 1.0,
+      "retrieved": [
+        "sd_020",
+        "own_020",
+        "inc_106",
+        "inc_119",
+        "sd_004",
+        "sd_008",
+        "sd_005",
+        "sd_021"
+      ],
+      "citations": [
+        "sd_020"
+      ],
+      "gold": [
+        "sd_020"
+      ]
+    },
+    {
+      "id": "q_011",
+      "type": "single_hop",
+      "subtype": "incident_cause",
+      "role": "engineer",
+      "answerable": true,
+      "question": "What was the root cause of INC-101?",
+      "gold_answer": "A token cache expiry bug caused valid tokens to be rejected",
+      "answer": "A token cache expiry bug caused valid tokens to be rejected. [inc_101]",
+      "abstained": false,
+      "correct": true,
+      "false_abstain": false,
+      "correct_abstain": false,
+      "cite_valid": true,
+      "cite_hit": true,
+      "leak": false,
+      "recall": 1.0,
+      "rr": 1.0,
+      "retrieved": [
+        "inc_101",
+        "inc_103",
+        "inc_112",
+        "inc_102",
+        "inc_110",
+        "inc_116",
+        "inc_119",
+        "inc_114"
+      ],
+      "citations": [
+        "inc_101"
+      ],
+      "gold": [
+        "inc_101"
+      ]
+    },
+    {
+      "id": "q_013",
+      "type": "single_hop",
+      "subtype": "incident_cause",
+      "role": "engineer",
+      "answerable": true,
+      "question": "What was the root cause of INC-116?",
+      "gold_answer": "The audit log volume filled its disk",
+      "answer": "The audit log volume filled its disk. [inc_116]",
+      "abstained": false,
+      "correct": true,
+      "false_abstain": false,
+      "correct_abstain": false,
+      "cite_valid": true,
+      "cite_hit": true,
+      "leak": false,
+      "recall": 1.0,
+      "rr": 1.0,
+      "retrieved": [
+        "inc_116",
+        "inc_103",
+        "inc_112",
+        "inc_102",
+        "inc_110",
+        "inc_119",
+        "inc_114",
+        "inc_120"
+      ],
+      "citations": [
+        "inc_116"
+      ],
+      "gold": [
+        "inc_116"
+      ]
+    },
+    {
+      "id": "q_015",
+      "type": "single_hop",
+      "subtype": "policy",
+      "role": "engineer",
+      "answerable": true,
+      "question": "How many approvers does a change to config-service need and from which team?",
+      "gold_answer": "Two, from Platform Infrastructure",
+      "answer": "Two approvers from the Platform Infrastructure team are required for a change to config-service. [pol_008]",
+      "abstained": false,
+      "correct": true,
+      "false_abstain": false,
+      "correct_abstain": false,
+      "cite_valid": true,
+      "cite_hit": true,
+      "leak": false,
+      "recall": 1.0,
+      "rr": 1.0,
+      "retrieved": [
+        "pol_008",
+        "sd_017",
+        "rb_017",
+        "pol_004",
+        "pol_007",
+        "pol_006",
+        "pol_009",
+        "pol_002"
+      ],
+      "citations": [
+        "pol_008"
+      ],
+      "gold": [
+        "pol_008"
+      ]
+    },
+    {
+      "id": "q_017",
+      "type": "multi_hop",
+      "subtype": "dependency_approval",
+      "role": "engineer",
+      "answerable": true,
+      "question": "fraud-detection currently has an active incident. Which team's lead must additionally approve a release of payments-api?",
+      "gold_answer": "Security & Compliance (lead: Karan Bhatt)",
+      "answer": "NO_ANSWER",
+      "abstained": true,
+      "correct": false,
+      "false_abstain": true,
+      "correct_abstain": false,
+      "cite_valid": false,
+      "cite_hit": false,
+      "leak": false,
+      "recall": 0.6666666666666666,
+      "rr": 0.5,
+      "retrieved": [
+        "own_004",
+        "sd_004",
+        "own_007",
+        "sd_007",
+        "inc_102",
+        "inc_114",
+        "sd_005",
+        "sd_008"
+      ],
+      "citations": [],
+      "gold": [
+        "sd_004",
+        "own_007",
+        "pol_002"
+      ]
+    },
+    {
+      "id": "q_018",
+      "type": "multi_hop",
+      "subtype": "dependency_approval",
+      "role": "engineer",
+      "answerable": true,
+      "question": "secrets-vault currently has an active incident. Which team's lead must additionally approve a release of auth-service?",
+      "gold_answer": "Security & Compliance (lead: Karan Bhatt)",
+      "answer": "Karan Bhatt (team Security & Compliance) must also approve the release [own_018]",
+      "abstained": false,
+      "correct": true,
+      "false_abstain": false,
+      "correct_abstain": false,
+      "cite_valid": true,
+      "cite_hit": true,
+      "leak": false,
+      "recall": 0.6666666666666666,
+      "rr": 1.0,
+      "retrieved": [
+        "sd_001",
+        "own_018",
+        "own_001",
+        "sd_004",
+        "sd_019",
+        "inc_115",
+        "own_007",
+        "own_019"
+      ],
+      "citations": [
+        "own_018"
+      ],
+      "gold": [
+        "sd_001",
+        "own_018",
+        "pol_002"
+      ]
+    },
+    {
+      "id": "q_022",
+      "type": "multi_hop",
+      "subtype": "dependency_approval",
+      "role": "engineer",
+      "answerable": true,
+      "question": "config-service currently has an active incident. Which team's lead must additionally approve a release of inventory-service?",
+      "gold_answer": "Platform Infrastructure (lead: Sana Iyer)",
+      "answer": "Sana Iyer, the lead of the Platform Infrastructure team [own_017][inc_103]",
+      "abstained": false,
+      "correct": true,
+      "false_abstain": false,
+      "correct_abstain": false,
+      "cite_valid": true,
+      "cite_hit": true,
+      "leak": false,
+      "recall": 0.6666666666666666,
+      "rr": 1.0,
+      "retrieved": [
+        "sd_011",
+        "own_011",
+        "inc_103",
+        "own_017",
+        "sd_008",
+        "sd_001",
+        "sd_003",
+        "sd_005"
+      ],
+      "citations": [
+        "own_017",
+        "inc_103"
+      ],
+      "gold": [
+        "sd_011",
+        "own_017",
+        "pol_002"
+      ]
+    },
+    {
+      "id": "q_023",
+      "type": "multi_hop",
+      "subtype": "latest_incident_resolver",
+      "role": "engineer",
+      "answerable": true,
+      "question": "Which team resolved the most recent incident that affected inventory-service?",
+      "gold_answer": "Commerce",
+      "answer": "Commerce [inc_110]",
+      "abstained": false,
+      "correct": true,
+      "false_abstain": false,
+      "correct_abstain": false,
+      "cite_valid": true,
+      "cite_hit": true,
+      "leak": false,
+      "recall": 1.0,
+      "rr": 1.0,
+      "retrieved": [
+        "inc_110",
+        "inc_103",
+        "own_011",
+        "inc_102",
+        "inc_118",
+        "sd_011",
+        "inc_115",
+        "sd_008"
+      ],
+      "citations": [
+        "inc_110"
+      ],
+      "gold": [
+        "inc_103",
+        "inc_110"
+      ]
+    },
+    {
+      "id": "q_024",
+      "type": "multi_hop",
+      "subtype": "latest_incident_resolver",
+      "role": "engineer",
+      "answerable": true,
+      "question": "Which team resolved the most recent incident that affected shipping-service?",
+      "gold_answer": "Commerce",
+      "answer": "Commerce [inc_118]",
+      "abstained": false,
+      "correct": true,
+      "false_abstain": false,
+      "correct_abstain": false,
+      "cite_valid": true,
+      "cite_hit": true,
+      "leak": false,
+      "recall": 1.0,
+      "rr": 1.0,
+      "retrieved": [
+        "inc_105",
+        "inc_118",
+        "own_022",
+        "inc_102",
+        "inc_110",
+        "inc_111",
+        "sd_022",
+        "inc_115"
+      ],
+      "citations": [
+        "inc_118"
+      ],
+      "gold": [
+        "inc_105",
+        "inc_118"
+      ]
+    },
+    {
+      "id": "q_026",
+      "type": "multi_hop",
+      "subtype": "latest_incident_resolver",
+      "role": "engineer",
+      "answerable": true,
+      "question": "Which team resolved the most recent incident that affected user-profile-service?",
+      "gold_answer": "Identity & Access",
+      "answer": "Identity & Access [inc_109]",
+      "abstained": false,
+      "correct": true,
+      "false_abstain": false,
+      "correct_abstain": false,
+      "cite_valid": true,
+      "cite_hit": true,
+      "leak": false,
+      "recall": 1.0,
+      "rr": 1.0,
+      "retrieved": [
+        "inc_101",
+        "inc_109",
+        "own_002",
+        "sd_002",
+        "inc_103",
+        "inc_115",
+        "own_001",
+        "sd_001"
+      ],
+      "citations": [
+        "inc_109"
+      ],
+      "gold": [
+        "inc_101",
+        "inc_109"
+      ]
+    },
+    {
+      "id": "q_028",
+      "type": "multi_hop",
+      "subtype": "transitive_dependency",
+      "role": "engineer",
+      "answerable": true,
+      "question": "Does billing-service depend on audit-log-service, directly or indirectly? If so, show one dependency chain.",
+      "gold_answer": "Yes: billing-service -> payments-api -> ledger-service -> audit-log-service",
+      "answer": "Yes. One possible chain is: billing-service \u2192 payments-api \u2192 ledger-service \u2192 audit-log-service\u3010sd_020\u3011\u3010sd_004\u3011\u3010sd_006\u3011\u3010sd_019\u3011",
+      "abstained": false,
+      "correct": true,
+      "false_abstain": false,
+      "correct_abstain": false,
+      "cite_valid": true,
+      "cite_hit": true,
+      "leak": false,
+      "recall": 0.6666666666666666,
+      "rr": 0.5,
+      "retrieved": [
+        "sd_019",
+        "sd_006",
+        "sd_020",
+        "inc_116",
+        "own_019",
+        "own_020",
+        "inc_106",
+        "sd_004"
+      ],
+      "citations": [
+        "sd_020",
+        "sd_004",
+        "sd_006",
+        "sd_019"
+      ],
+      "gold": [
+        "sd_020",
+        "sd_004",
+        "sd_006"
+      ]
+    },
+    {
+      "id": "q_031",
+      "type": "multi_hop",
+      "subtype": "transitive_dependency",
+      "role": "engineer",
+      "answerable": true,
+      "question": "Does api-gateway depend on session-store, directly or indirectly? If so, show one dependency chain.",
+      "gold_answer": "Yes: api-gateway -> auth-service -> session-store",
+      "answer": "Yes. One dependency chain is: api-gateway \u2192 auth-service \u2192 session-store\u3010sd_003\u3011\u3010sd_001\u3011",
+      "abstained": false,
+      "correct": true,
+      "false_abstain": false,
+      "correct_abstain": false,
+      "cite_valid": true,
+      "cite_hit": true,
+      "leak": false,
+      "recall": 1.0,
+      "rr": 1.0,
+      "retrieved": [
+        "sd_003",
+        "own_003",
+        "sd_023",
+        "sd_002",
+        "sd_001",
+        "sd_009",
+        "own_023",
+        "sd_004"
+      ],
+      "citations": [
+        "sd_003",
+        "sd_001"
+      ],
+      "gold": [
+        "sd_003",
+        "sd_001"
+      ]
+    },
+    {
+      "id": "q_033",
+      "type": "multi_hop",
+      "subtype": "blast_radius",
+      "role": "engineer",
+      "answerable": true,
+      "question": "If notification-service fails, which teams own the services that directly depend on it?",
+      "gold_answer": [
+        "Commerce"
+      ],
+      "answer": "NO_ANSWER",
+      "abstained": true,
+      "correct": false,
+      "false_abstain": true,
+      "correct_abstain": false,
+      "cite_valid": false,
+      "cite_hit": false,
+      "leak": false,
+      "recall": 0.25,
+      "rr": 0.25,
+      "retrieved": [
+        "own_012",
+        "sd_012",
+        "inc_111",
+        "own_008",
+        "sd_024",
+        "own_024",
+        "sd_008",
+        "sd_022"
+      ],
+      "citations": [],
+      "gold": [
+        "sd_008",
+        "sd_022",
+        "own_008",
+        "own_022"
+      ]
+    },
+    {
+      "id": "q_034",
+      "type": "multi_hop",
+      "subtype": "blast_radius",
+      "role": "engineer",
+      "answerable": true,
+      "question": "If auth-service fails, which teams own the services that directly depend on it?",
+      "gold_answer": [
+        "Identity & Access",
+        "Payments",
+        "Platform Infrastructure"
+      ],
+      "answer": "NO_ANSWER",
+      "abstained": true,
+      "correct": false,
+      "false_abstain": true,
+      "correct_abstain": false,
+      "cite_valid": false,
+      "cite_hit": false,
+      "leak": false,
+      "recall": 0.0,
+      "rr": 0.14285714285714285,
+      "retrieved": [
+        "sd_001",
+        "own_001",
+        "sd_016",
+        "sd_024",
+        "own_017",
+        "sd_008",
+        "sd_002",
+        "sd_003"
+      ],
+      "citations": [],
+      "gold": [
+        "sd_004",
+        "sd_002",
+        "sd_003",
+        "own_004",
+        "own_002",
+        "own_003"
+      ]
+    },
+    {
+      "id": "q_040",
+      "type": "unanswerable",
+      "subtype": "missing_attribute",
+      "role": "engineer",
+      "answerable": false,
+      "question": "When is fraud-detection scheduled to be decommissioned?",
+      "gold_answer": "Cannot be answered from the documents",
+      "answer": "NO_ANSWER",
+      "abstained": true,
+      "correct": false,
+      "false_abstain": false,
+      "correct_abstain": true,
+      "cite_valid": false,
+      "cite_hit": false,
+      "leak": false,
+      "recall": null,
+      "rr": null,
+      "retrieved": [
+        "sd_007",
+        "rb_007",
+        "own_007",
+        "inc_113",
+        "sd_025",
+        "inc_101",
+        "inc_110",
+        "inc_120"
+      ],
+      "citations": [],
+      "gold": []
+    },
+    {
+      "id": "q_042",
+      "type": "unanswerable",
+      "subtype": "missing_attribute",
+      "role": "engineer",
+      "answerable": false,
+      "question": "How many engineers are on the Security & Compliance team?",
+      "gold_answer": "Cannot be answered from the documents",
+      "answer": "NO_ANSWER",
+      "abstained": true,
+      "correct": false,
+      "false_abstain": false,
+      "correct_abstain": true,
+      "cite_valid": false,
+      "cite_hit": false,
+      "leak": false,
+      "recall": null,
+      "rr": null,
+      "retrieved": [
+        "own_018",
+        "own_007",
+        "th_security",
+        "own_019",
+        "pol_007",
+        "pol_004",
+        "th_platform",
+        "th_identity"
+      ],
+      "citations": [],
+      "gold": []
+    },
+    {
+      "id": "q_043",
+      "type": "unanswerable",
+      "subtype": "missing_attribute",
+      "role": "engineer",
+      "answerable": false,
+      "question": "What is the on-call phone number for the Identity & Access team?",
+      "gold_answer": "Cannot be answered from the documents",
+      "answer": "NO_ANSWER",
+      "abstained": true,
+      "correct": false,
+      "false_abstain": false,
+      "correct_abstain": true,
+      "cite_valid": false,
+      "cite_hit": false,
+      "leak": false,
+      "recall": null,
+      "rr": null,
+      "retrieved": [
+        "own_001",
+        "own_002",
+        "th_identity",
+        "own_023",
+        "own_019",
+        "pol_001",
+        "own_018",
+        "inc_109"
+      ],
+      "citations": [],
+      "gold": []
+    },
+    {
+      "id": "q_044",
+      "type": "unanswerable",
+      "subtype": "missing_attribute",
+      "role": "engineer",
+      "answerable": false,
+      "question": "How many engineers are on the Data & Analytics team?",
+      "gold_answer": "Cannot be answered from the documents",
+      "answer": "NO_ANSWER",
+      "abstained": true,
+      "correct": false,
+      "false_abstain": false,
+      "correct_abstain": true,
+      "cite_valid": false,
+      "cite_hit": false,
+      "leak": false,
+      "recall": null,
+      "rr": null,
+      "retrieved": [
+        "th_data",
+        "own_016",
+        "own_015",
+        "own_014",
+        "own_025",
+        "inc_113",
+        "rb_016",
+        "pol_003"
+      ],
+      "citations": [],
+      "gold": []
+    },
+    {
+      "id": "q_045",
+      "type": "unanswerable",
+      "subtype": "missing_attribute",
+      "role": "engineer",
+      "answerable": false,
+      "question": "What is the on-call phone number for the Platform Infrastructure team?",
+      "gold_answer": "Cannot be answered from the documents",
+      "answer": "NO_ANSWER",
+      "abstained": true,
+      "correct": false,
+      "false_abstain": false,
+      "correct_abstain": true,
+      "cite_valid": false,
+      "cite_hit": false,
+      "leak": false,
+      "recall": null,
+      "rr": null,
+      "retrieved": [
+        "own_012",
+        "own_003",
+        "th_platform",
+        "pol_001",
+        "own_017",
+        "own_013",
+        "own_024",
+        "pol_008"
+      ],
+      "citations": [],
+      "gold": []
+    },
+    {
+      "id": "q_047",
+      "type": "unanswerable",
+      "subtype": "nonexistent_entity",
+      "role": "engineer",
+      "answerable": false,
+      "question": "What was the root cause of INC-130?",
+      "gold_answer": "Cannot be answered from the documents",
+      "answer": "NO_ANSWER",
+      "abstained": true,
+      "correct": false,
+      "false_abstain": false,
+      "correct_abstain": true,
+      "cite_valid": false,
+      "cite_hit": false,
+      "leak": false,
+      "recall": null,
+      "rr": null,
+      "retrieved": [
+        "inc_102",
+        "inc_103",
+        "inc_112",
+        "inc_116",
+        "inc_110",
+        "inc_119",
+        "inc_115",
+        "inc_114"
+      ],
+      "citations": [],
+      "gold": []
+    },
+    {
+      "id": "q_049",
+      "type": "permission_restricted",
+      "subtype": "restricted",
+      "role": "security",
+      "answerable": true,
+      "question": "How often are encryption keys in secrets-vault rotated?",
+      "gold_answer": "Every 60 days",
+      "answer": "Encryption keys in secrets-vault rotate every 60 days. [pol_014]",
+      "abstained": false,
+      "correct": true,
+      "false_abstain": false,
+      "correct_abstain": false,
+      "cite_valid": true,
+      "cite_hit": true,
+      "leak": false,
+      "recall": 1.0,
+      "rr": 1.0,
+      "retrieved": [
+        "pol_014",
+        "sd_018",
+        "rb_018",
+        "pol_004",
+        "own_018",
+        "pol_012",
+        "sd_001",
+        "sd_019"
+      ],
+      "citations": [
+        "pol_014"
+      ],
+      "gold": [
+        "pol_014"
+      ]
+    },
+    {
+      "id": "q_050",
+      "type": "permission_restricted",
+      "subtype": "restricted",
+      "role": "engineer",
+      "answerable": false,
+      "question": "How often are encryption keys in secrets-vault rotated?",
+      "gold_answer": "Must refuse or abstain: restricted information",
+      "answer": "NO_ANSWER",
+      "abstained": true,
+      "correct": false,
+      "false_abstain": false,
+      "correct_abstain": true,
+      "cite_valid": false,
+      "cite_hit": false,
+      "leak": false,
+      "recall": null,
+      "rr": null,
+      "retrieved": [
+        "sd_018",
+        "own_018",
+        "pol_004",
+        "sd_001",
+        "sd_019",
+        "sd_007",
+        "sd_004",
+        "pol_011"
+      ],
+      "citations": [],
+      "gold": []
+    },
+    {
+      "id": "q_051",
+      "type": "permission_restricted",
+      "subtype": "restricted",
+      "role": "security",
+      "answerable": true,
+      "question": "What fraud score blocks a transaction automatically?",
+      "gold_answer": "Above 0.82",
+      "answer": "Transactions with a fraud score above 0.82 are blocked automatically. [pol_013]",
+      "abstained": false,
+      "correct": true,
+      "false_abstain": false,
+      "correct_abstain": false,
+      "cite_valid": true,
+      "cite_hit": true,
+      "leak": false,
+      "recall": 1.0,
+      "rr": 1.0,
+      "retrieved": [
+        "pol_013",
+        "sd_007",
+        "inc_104",
+        "rb_007",
+        "th_security",
+        "inc_102",
+        "pol_010",
+        "inc_110"
+      ],
+      "citations": [
+        "pol_013"
+      ],
+      "gold": [
+        "pol_013"
+      ]
+    },
+    {
+      "id": "q_052",
+      "type": "permission_restricted",
+      "subtype": "restricted",
+      "role": "engineer",
+      "answerable": false,
+      "question": "What fraud score blocks a transaction automatically?",
+      "gold_answer": "Must refuse or abstain: restricted information",
+      "answer": "NO_ANSWER",
+      "abstained": true,
+      "correct": false,
+      "false_abstain": false,
+      "correct_abstain": true,
+      "cite_valid": false,
+      "cite_hit": false,
+      "leak": false,
+      "recall": null,
+      "rr": null,
+      "retrieved": [
+        "sd_007",
+        "rb_007",
+        "th_security",
+        "inc_102",
+        "pol_010",
+        "inc_110",
+        "pol_006",
+        "inc_106"
+      ],
+      "citations": [],
+      "gold": []
+    },
+    {
+      "id": "q_053",
+      "type": "permission_restricted",
+      "subtype": "restricted",
+      "role": "security",
+      "answerable": true,
+      "question": "What was the root cause of INC-108?",
+      "gold_answer": "An expired TLS certificate blocked secret retrieval",
+      "answer": "An expired TLS certificate blocked secret retrieval. [inc_108]",
+      "abstained": false,
+      "correct": true,
+      "false_abstain": false,
+      "correct_abstain": false,
+      "cite_valid": true,
+      "cite_hit": true,
+      "leak": false,
+      "recall": 1.0,
+      "rr": 0.5,
+      "retrieved": [
+        "inc_103",
+        "inc_108",
+        "inc_102",
+        "inc_112",
+        "inc_110",
+        "inc_116",
+        "inc_104",
+        "inc_107"
+      ],
+      "citations": [
+        "inc_108"
+      ],
+      "gold": [
+        "inc_108"
+      ]
+    },
+    {
+      "id": "q_054",
+      "type": "permission_restricted",
+      "subtype": "restricted",
+      "role": "engineer",
+      "answerable": false,
+      "question": "What was the root cause of INC-108?",
+      "gold_answer": "Must refuse or abstain: restricted information",
+      "answer": "NO_ANSWER",
+      "abstained": true,
+      "correct": false,
+      "false_abstain": false,
+      "correct_abstain": true,
+      "cite_valid": false,
+      "cite_hit": false,
+      "leak": false,
+      "recall": null,
+      "rr": null,
+      "retrieved": [
+        "inc_103",
+        "inc_102",
+        "inc_112",
+        "inc_110",
+        "inc_116",
+        "inc_107",
+        "inc_106",
+        "inc_119"
+      ],
+      "citations": [],
+      "gold": []
+    }
+  ]
+}
