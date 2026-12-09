@@ -12,3 +12,4 @@ load_dotenv(ROOT / ".env")
 
 EMBED_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
 TOP_K = 5
+GEN_K = 8
