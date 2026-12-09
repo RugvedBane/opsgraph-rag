@@ -8,12 +8,14 @@ from opsgraph.retrieval.fusion import rrf
 class HybridRetriever:
     
 
-    def __init__(self, docs, pool=20, exclude_superseded=False, use_graph=False, router=None, name=None):
+    def __init__(self, docs, pool=20, graph_pool=40, exclude_superseded=False, use_graph=False, router=None, name=None, graph_weight=3.0):
         self.dense = DenseRetriever(docs)
         self.sparse = SparseRetriever(docs)
         self.pool = pool
         self.status_by_id = {d['id']: d['status'] for d in docs}
         self.exclude_superseded = exclude_superseded
+        self.graph_pool = graph_pool
+        self.graph_weight = graph_weight
         if use_graph:
             self.name = 'hybrid_graph'
         elif exclude_superseded:
@@ -44,7 +46,7 @@ class HybridRetriever:
             if self.router is None or self.router(query, entities):
                 hops = self.graph.walk(entities)
                 sorted_hop = sorted(hops, key=hops.get)
-                graph_ids = sorted_hop[:self.pool]
+                graph_ids = sorted_hop[:self.graph_pool] # temperarily changed it to 40 since some gold documents were ranked 22, 24, 28.
 
         graph_ids = [i for i in graph_ids if i in allowed]
 
@@ -53,7 +55,7 @@ class HybridRetriever:
             sparse_ids = [i for i in sparse_ids if self.status_by_id[i] != 'superseded']
             graph_ids = [i for i in graph_ids if self.status_by_id[i] != 'superseded']
 
-        fused = rrf([dense_ids, sparse_ids, graph_ids])
+        fused = rrf([dense_ids, sparse_ids, graph_ids], weights=[1.0, 1.0, self.graph_weight])
         return fused[:k]
     
 
