@@ -6,7 +6,9 @@ access: general
 status: current
 ---
 
-# Team handbook: Platform Infrastructure
+**Incident‑Channel Summary**
 
-Team lead: Sana Iyer. Channel: #team-platform.
-Charter: Owns shared infrastructure and developer tooling.
+- The team is Platform Infrastructure.  
+- The team lead is Sana Iyer.  
+- The communication channel is #team-platform.  
+- The charter states: “Owns shared infrastructure and developer tooling.”

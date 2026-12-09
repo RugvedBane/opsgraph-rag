@@ -6,7 +6,9 @@ access: general
 status: current
 ---
 
-# Team handbook: Data & Analytics
+**Incident Summary**  
 
-Team lead: Dev Malhotra. Channel: #team-data.
-Charter: Owns data pipelines search and reporting.
+- Team handbook: Data & Analytics.  
+- Team lead: Dev Malhotra.  
+- Channel: #team-data.  
+- Charter: Owns data pipelines search and reporting.

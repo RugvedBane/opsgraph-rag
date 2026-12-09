@@ -6,7 +6,7 @@ access: general
 status: current
 ---
 
-# Team handbook: Security & Compliance
-
-Team lead: Karan Bhatt. Channel: #team-security.
-Charter: Owns credentials fraud controls and audit trails.
+- **Team handbook:** Security & Compliance  
+- **Team lead:** Karan Bhatt  
+- **Channel:** #team-security  
+- **Charter:** Owns credentials fraud controls and audit trails

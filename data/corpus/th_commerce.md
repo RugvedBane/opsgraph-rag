@@ -6,7 +6,7 @@ access: general
 status: current
 ---
 
-# Team handbook: Commerce
-
-Team lead: Riya Nair. Channel: #team-commerce.
-Charter: Owns the shopping experience from catalog to delivery.
+- **Team handbook:** Commerce  
+- **Team lead:** Riya Nair  
+- **Channel:** #team-commerce  
+- **Charter:** Owns the shopping experience from catalog to delivery

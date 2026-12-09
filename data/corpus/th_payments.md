@@ -6,7 +6,8 @@ access: general
 status: current
 ---
 
-# Team handbook: Payments
+## Team Handbook: Payments
 
-Team lead: Arjun Rao. Channel: #team-payments.
-Charter: Owns money movement and financial record keeping.
+**Team lead:** Arjun Rao. **Channel:** #team-payments.  
+
+**Charter:** Owns money movement and financial record keeping.
