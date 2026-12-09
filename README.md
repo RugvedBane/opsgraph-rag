@@ -20,7 +20,7 @@ A query router decides when graph retrieval should be used. Candidate documents 
 
 The repository includes a Streamlit interface, a FastAPI endpoint, and an evaluation harness for retrieval quality, answer generation, citations, abstention, and unauthorized exposure.
 
-The knowledge corpus is synthetic and was generated with the help of an LLM from structured engineering data. This makes the documents relatively clean and consistent compared to documentation found in real engineering organizations. In practice, real-world documentation is often heterogeneous, with inconsistent formatting, duplicate or outdated content, missing metadata, and noisy text. Such data would require a preprocessing pipeline involving document parsing, text normalization, metadata extraction, deduplication, and appropriate chunking before it could be indexed for retrieval. This project focuses primarily on the retrieval pipeline, graph relationships, access control, and grounded generation rather than real-world document preprocessing.
+The corpus was generated using an LLM from structured data, making it cleaner and more consistent than real-world engineering documentation. In practice, organizational documents are often messy, duplicated, or inconsistently formatted and would require preprocessing before ingestion.
 
 ## Why I Built opsgraph-rag
 
