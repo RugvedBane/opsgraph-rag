@@ -1,0 +1,412 @@
+{
+  "retriever": "dense",
+  "split": "test",
+  "summary": {
+    "single_hop": {
+      "n": 8,
+      "recall@5": 0.875,
+      "mrr": 0.8125
+    },
+    "ALL": {
+      "n": 21,
+      "recall@5": 0.7123015873015872,
+      "mrr": 0.6761904761904761
+    },
+    "multi_hop": {
+      "n": 10,
+      "recall@5": 0.4958333333333333,
+      "mrr": 0.47000000000000003
+    },
+    "permission_restricted": {
+      "n": 3,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    }
+  },
+  "rows": [
+    {
+      "id": "q_002",
+      "type": "single_hop",
+      "subtype": "owner",
+      "recall": 1.0,
+      "rr": 1.0,
+      "retrieved": [
+        "own_004",
+        "own_003",
+        "th_payments",
+        "own_006",
+        "rb_004"
+      ],
+      "gold": [
+        "own_004"
+      ]
+    },
+    {
+      "id": "q_004",
+      "type": "single_hop",
+      "subtype": "owner",
+      "recall": 1.0,
+      "rr": 1.0,
+      "retrieved": [
+        "own_009",
+        "rb_009",
+        "sd_009",
+        "own_011",
+        "own_008"
+      ],
+      "gold": [
+        "own_009"
+      ]
+    },
+    {
+      "id": "q_005",
+      "type": "single_hop",
+      "subtype": "owner",
+      "recall": 1.0,
+      "rr": 1.0,
+      "retrieved": [
+        "own_008",
+        "rb_008_v1",
+        "own_011",
+        "rb_008",
+        "own_009"
+      ],
+      "gold": [
+        "own_008"
+      ]
+    },
+    {
+      "id": "q_008",
+      "type": "single_hop",
+      "subtype": "direct_deps",
+      "recall": 1.0,
+      "rr": 0.5,
+      "retrieved": [
+        "sd_005",
+        "sd_004",
+        "sd_020",
+        "sd_008",
+        "rb_004"
+      ],
+      "gold": [
+        "sd_004"
+      ]
+    },
+    {
+      "id": "q_010",
+      "type": "single_hop",
+      "subtype": "direct_deps",
+      "recall": 1.0,
+      "rr": 1.0,
+      "retrieved": [
+        "sd_009",
+        "sd_008",
+        "rb_009",
+        "sd_010",
+        "sd_020"
+      ],
+      "gold": [
+        "sd_009"
+      ]
+    },
+    {
+      "id": "q_012",
+      "type": "single_hop",
+      "subtype": "incident_cause",
+      "recall": 0.0,
+      "rr": 0.0,
+      "retrieved": [
+        "inc_118",
+        "inc_104",
+        "inc_112",
+        "inc_103",
+        "inc_108"
+      ],
+      "gold": [
+        "inc_109"
+      ]
+    },
+    {
+      "id": "q_014",
+      "type": "single_hop",
+      "subtype": "policy",
+      "recall": 1.0,
+      "rr": 1.0,
+      "retrieved": [
+        "pol_005",
+        "pol_012",
+        "pol_010",
+        "pol_011",
+        "inc_105"
+      ],
+      "gold": [
+        "pol_005"
+      ]
+    },
+    {
+      "id": "q_016",
+      "type": "single_hop",
+      "subtype": "policy",
+      "recall": 1.0,
+      "rr": 1.0,
+      "retrieved": [
+        "pol_006",
+        "pol_007",
+        "pol_002",
+        "pol_001",
+        "sd_022"
+      ],
+      "gold": [
+        "pol_006"
+      ]
+    },
+    {
+      "id": "q_019",
+      "type": "multi_hop",
+      "subtype": "dependency_approval",
+      "recall": 0.3333333333333333,
+      "rr": 0.25,
+      "retrieved": [
+        "rb_003",
+        "rb_005",
+        "rb_003_v1",
+        "sd_003",
+        "inc_101"
+      ],
+      "gold": [
+        "sd_003",
+        "own_001",
+        "pol_002"
+      ]
+    },
+    {
+      "id": "q_020",
+      "type": "multi_hop",
+      "subtype": "dependency_approval",
+      "recall": 0.3333333333333333,
+      "rr": 0.25,
+      "retrieved": [
+        "rb_005",
+        "rb_003",
+        "rb_005_v1",
+        "pol_002",
+        "rb_017"
+      ],
+      "gold": [
+        "sd_005",
+        "own_017",
+        "pol_002"
+      ]
+    },
+    {
+      "id": "q_021",
+      "type": "multi_hop",
+      "subtype": "dependency_approval",
+      "recall": 0.3333333333333333,
+      "rr": 0.25,
+      "retrieved": [
+        "rb_023",
+        "rb_017",
+        "rb_008_v1",
+        "sd_023",
+        "rb_011_v1"
+      ],
+      "gold": [
+        "sd_023",
+        "own_017",
+        "pol_002"
+      ]
+    },
+    {
+      "id": "q_025",
+      "type": "multi_hop",
+      "subtype": "latest_incident_resolver",
+      "recall": 1.0,
+      "rr": 1.0,
+      "retrieved": [
+        "inc_120",
+        "inc_109",
+        "rb_009",
+        "inc_105",
+        "inc_118"
+      ],
+      "gold": [
+        "inc_109",
+        "inc_120"
+      ]
+    },
+    {
+      "id": "q_027",
+      "type": "multi_hop",
+      "subtype": "latest_incident_resolver",
+      "recall": 1.0,
+      "rr": 0.5,
+      "retrieved": [
+        "rb_021",
+        "inc_119",
+        "inc_111",
+        "inc_105",
+        "inc_118"
+      ],
+      "gold": [
+        "inc_111",
+        "inc_119"
+      ]
+    },
+    {
+      "id": "q_029",
+      "type": "multi_hop",
+      "subtype": "transitive_dependency",
+      "recall": 0.6666666666666666,
+      "rr": 1.0,
+      "retrieved": [
+        "sd_006",
+        "sd_019",
+        "sd_005",
+        "pol_002",
+        "rb_005"
+      ],
+      "gold": [
+        "sd_005",
+        "sd_004",
+        "sd_006"
+      ]
+    },
+    {
+      "id": "q_030",
+      "type": "multi_hop",
+      "subtype": "transitive_dependency",
+      "recall": 0.6666666666666666,
+      "rr": 1.0,
+      "retrieved": [
+        "sd_022",
+        "sd_008",
+        "sd_011",
+        "sd_010",
+        "pol_002"
+      ],
+      "gold": [
+        "sd_022",
+        "sd_008",
+        "sd_009"
+      ]
+    },
+    {
+      "id": "q_032",
+      "type": "multi_hop",
+      "subtype": "transitive_dependency",
+      "recall": 0.5,
+      "rr": 0.25,
+      "retrieved": [
+        "sd_025",
+        "sd_016",
+        "sd_005",
+        "sd_007",
+        "rb_016"
+      ],
+      "gold": [
+        "sd_004",
+        "sd_007"
+      ]
+    },
+    {
+      "id": "q_035",
+      "type": "multi_hop",
+      "subtype": "blast_radius",
+      "recall": 0.125,
+      "rr": 0.2,
+      "retrieved": [
+        "rb_018",
+        "sd_018",
+        "own_018",
+        "pol_014",
+        "sd_001"
+      ],
+      "gold": [
+        "sd_004",
+        "sd_001",
+        "sd_007",
+        "sd_019",
+        "own_004",
+        "own_001",
+        "own_007",
+        "own_019"
+      ]
+    },
+    {
+      "id": "q_036",
+      "type": "multi_hop",
+      "subtype": "blast_radius",
+      "recall": 0.0,
+      "rr": 0.0,
+      "retrieved": [
+        "rb_010",
+        "own_010",
+        "rb_011_v1",
+        "own_011",
+        "rb_011"
+      ],
+      "gold": [
+        "sd_009",
+        "sd_015",
+        "own_009",
+        "own_015"
+      ]
+    },
+    {
+      "id": "q_055",
+      "type": "permission_restricted",
+      "subtype": "restricted",
+      "recall": 1.0,
+      "rr": 1.0,
+      "retrieved": [
+        "inc_104",
+        "rb_007",
+        "inc_108",
+        "inc_110",
+        "inc_105"
+      ],
+      "gold": [
+        "inc_104"
+      ]
+    },
+    {
+      "id": "q_057",
+      "type": "permission_restricted",
+      "subtype": "restricted",
+      "recall": 1.0,
+      "rr": 1.0,
+      "retrieved": [
+        "pol_012",
+        "pol_011",
+        "pol_005",
+        "inc_105",
+        "own_019"
+      ],
+      "gold": [
+        "pol_012"
+      ]
+    },
+    {
+      "id": "q_059",
+      "type": "permission_restricted",
+      "subtype": "restricted",
+      "recall": 1.0,
+      "rr": 1.0,
+      "retrieved": [
+        "rb_018",
+        "sd_018",
+        "pol_014",
+        "own_018",
+        "pol_012"
+      ],
+      "gold": [
+        "rb_018"
+      ]
+    }
+  ],
+  "leaks": {
+    "leaked": 3,
+    "checked": 3
+  }
+}
