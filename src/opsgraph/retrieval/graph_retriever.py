@@ -31,8 +31,9 @@ class GraphRetriever:
             next_frontier = []
             for node in frontier:
                 for neighbor in self.und.neighbors(node):
-                    doc = self.und[node][neighbor]["doc"]
-                    docs.setdefault(doc, hop)
+                    edge = self.und[node][neighbor]
+                    cost = hop + (0.5 if edge["relation"] == "affected_by" else 0)
+                    docs[edge["doc"]] = min(docs.get(edge["doc"], cost), cost)
                     if self.g.nodes[neighbor].get("kind") == "service" and neighbor not in seen:
                         seen.add(neighbor)
                         next_frontier.append(neighbor)
