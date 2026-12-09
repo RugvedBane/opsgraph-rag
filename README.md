@@ -565,12 +565,6 @@ The generator is instructed to answer only from retrieved context and to return 
 
 ## Roadmap
 
-- [ ] Improve reverse-dependency expansion and include ownership documents in multi-hop paths.
-- [ ] Rank graph candidates using edge-type-specific relevance rather than a fixed traversal cost.
-- [ ] Evaluate a cross-encoder reranker as an additional retrieval stage.
-- [ ] Add automated tests and CI, including explicit role-access and unauthorized-exposure tests.
-- [ ] Add LLM-judged answer evaluation alongside the current string-based matcher.
-- [ ] Expand the corpus and build a larger, more difficult evaluation set.
 - [ ] Connect the Streamlit frontend to the FastAPI backend.
 - [ ] Deploy the frontend and backend.
 
