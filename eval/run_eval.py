@@ -136,6 +136,7 @@ def _fmt(x):
 
 
 if __name__ == "__main__":
+    split = "test" if "--test" in sys.argv else "dev"
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     name = args[0] if args else "dense"
     gen_mode = "--gen" in sys.argv
@@ -144,21 +145,22 @@ if __name__ == "__main__":
     retriever = RETRIEVERS[name](docs)
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     stamp = f"{datetime.now():%Y%m%d_%H%M}"
+    print(f"split: {split} | retriever: {retriever.name} | generation: {gen_mode}")
 
     if not gen_mode:
-        rows = run(retriever)
+        rows = run(retriever, split)
         summary = summarize(rows)
-        leaked, total = leak_check(retriever)
+        leaked, total = leak_check(retriever, split)
         print(f"unauthorized exposure: {leaked} of {total} questions")
         for group, s in summary.items():
             print(f"{group:22} n={s['n']:2}  recall@5={s['recall@5']:.2f}  mrr={s['mrr']:.2f}")
-        out = RESULTS_DIR / f"{retriever.name}_{stamp}.json"
-        out.write_text(json.dumps({"retriever": retriever.name, "split": "dev",
+        out = RESULTS_DIR / f"{retriever.name}_{split}_{stamp}.json"
+        out.write_text(json.dumps({"retriever": retriever.name, "split": split,
                                    "summary": summary, "rows": rows,
                                    "leaks": {"leaked": leaked, "checked": total}}, indent=2))
     else:
         docs_by_id = {d["id"]: d for d in docs}
-        rows = run_generation(retriever, docs_by_id)
+        rows = run_generation(retriever, docs_by_id, split)
         summary = summarize_generation(rows)
         print(f"{'group':14}{'n':>3} {'rec@5':>6}{'mrr':>6}{'correct':>8}{'falseAb':>8}"
               f"{'corrAb':>7}{'citeOK':>7}{'citeHit':>8}{'leaks':>6}")
@@ -171,7 +173,7 @@ if __name__ == "__main__":
             bad = (r["answerable"] and not r["correct"]) or (not r["answerable"] and not r["abstained"]) or r["leak"]
             if bad:
                 print(f"- {r['id']} [{r['type']}] {r['question']}\n    gold: {r['gold_answer']}\n    got:  {r['answer']}")
-        out = RESULTS_DIR / f"{retriever.name}_gen_{stamp}.json"
-        out.write_text(json.dumps({"retriever": retriever.name, "split": "dev", "mode": "generation",
+        out = RESULTS_DIR / f"{retriever.name}_gen_{split}_{stamp}.json"
+        out.write_text(json.dumps({"retriever": retriever.name, "split": split, "mode": "generation",
                                    "summary": summary, "rows": rows}, indent=2))
     print("saved", out)
