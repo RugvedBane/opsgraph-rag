@@ -5,3 +5,4 @@ artifacts/
 *.faiss
 .ipynb_checkpoints/
 src/opsgraph.egg-info/
+.streamlit/secrets.toml
