@@ -5,3 +5,6 @@ rank-bm25
 networkx
 python-dotenv
 requests
+fastapi
+pydantic
+uvicorn
