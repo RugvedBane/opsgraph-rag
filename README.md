@@ -338,43 +338,38 @@ The following results are for the `hybrid + graph + router` configuration.
 
 - Python 3.11
 - A Groq API key for answer generation and the LLM-based router
-- Streamlit for the frontend
 
 ### Set up the environment
+
+Clone the repository:
 
 ```bash
 git clone https://github.com/RugvedBane/opsgraph-rag.git
 cd opsgraph-rag
-
-python -m venv .venv
 ```
 
-Activate the virtual environment:
+Create and activate a virtual environment:
 
 **Windows PowerShell**
 
 ```powershell
+python -m venv .venv
 .venv\Scripts\Activate.ps1
 ```
 
 **macOS / Linux**
 
 ```bash
+python -m venv .venv
 source .venv/bin/activate
 ```
 
-Install the project dependencies and package:
+Install the dependencies and the project:
 
 ```bash
 python -m pip install --upgrade pip
 pip install -r requirements.txt
 pip install -e .
-```
-
-The current `requirements.txt` does not include Streamlit, so install it separately to run the frontend:
-
-```bash
-pip install streamlit
 ```
 
 ### Configure the API key
@@ -399,9 +394,9 @@ Add your Groq API key to `.env`:
 GROQ_API_KEY=your_groq_api_key
 ```
 
-The application loads this value through `python-dotenv`. You can also provide `GROQ_API_KEY` as an environment variable. Do not commit your `.env` file.
+You can also provide `GROQ_API_KEY` as an environment variable. Do not commit your `.env` file.
 
-The first dense-retrieval initialization downloads `sentence-transformers/all-MiniLM-L6-v2` if it is not already available in the local model cache.
+The embedding model (`sentence-transformers/all-MiniLM-L6-v2`) is loaded directly from the Hugging Face Hub by the code on first use. This is the recommended approach; the model is relatively small and is automatically cached locally after downloading, so subsequent runs do not need to download it again.
 
 ## Usage
 
