@@ -6,8 +6,6 @@
 [![FastAPI](https://img.shields.io/badge/API-FastAPI-009688)](https://fastapi.tiangolo.com/)
 [![Streamlit](https://img.shields.io/badge/frontend-Streamlit-FF4B4B)](https://streamlit.io/)
 
-**Repository:** [RugvedBane/opsgraph-rag](https://github.com/RugvedBane/opsgraph-rag)
-
 ## Overview
 
 `opsgraph-rag` is a retrieval-augmented generation system for answering questions about the operational knowledge of a fictional engineering organization.
@@ -21,6 +19,8 @@ It combines three retrieval signals:
 A query router decides when graph retrieval should be used. Candidate documents are filtered according to the requesting role before retrieval results are fused. The selected documents are passed to a language model that must ground its answer in the supplied context, cite source document IDs, or return `NO_ANSWER` when the context is insufficient.
 
 The repository includes a Streamlit interface, a FastAPI endpoint, and an evaluation harness for retrieval quality, answer generation, citations, abstention, and unauthorized exposure.
+
+The knowledge corpus is synthetic and was generated with the help of an LLM from structured engineering data. This makes the documents relatively clean and consistent compared to documentation found in real engineering organizations. In practice, real-world documentation is often heterogeneous, with inconsistent formatting, duplicate or outdated content, missing metadata, and noisy text. Such data would require a preprocessing pipeline involving document parsing, text normalization, metadata extraction, deduplication, and appropriate chunking before it could be indexed for retrieval. This project focuses primarily on the retrieval pipeline, graph relationships, access control, and grounded generation rather than real-world document preprocessing.
 
 ## Why I Built opsgraph-rag
 
