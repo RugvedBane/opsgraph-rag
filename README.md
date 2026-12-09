@@ -553,8 +553,6 @@ The generator is instructed to answer only from retrieved context and to return 
 - **Small evaluation set:** Each split contains 30 questions. Differences of a few hundredths may be noise.
 - **Development-set tuning:** Graph weight and context size were selected using the development set. The held-out test split was evaluated once after tuning; the reported numbers are not guarantees for other datasets.
 - **Heuristic answer matching:** String-based answer matching can mark valid paraphrases as incorrect and cannot reliably judge every multi-part answer.
-- **Rule-based router:** The default router uses manually defined cues and entity matching, so it may not generalize to unseen query patterns.
-- **No automated test suite yet:** Access control is evaluated through the unauthorized-exposure metric. Dedicated automated access-control tests are still needed.
 - **Single-turn interaction:** The current system does not maintain conversational memory.
 - **Separate frontend and backend:** The Streamlit app currently calls the retrieval and generation modules directly rather than sending requests to FastAPI.
 
