@@ -1,10 +1,8 @@
-# src/opsgraph/generate.py
 import re
 import textwrap
 
 from opsgraph.llm import ask_groq
 
-# accepts [pol_014] and the fullwidth 【pol_014】 the model sometimes emits
 CITE = re.compile(r"[\[【]([a-z]+_[a-z0-9_]+)[\]】]")
 
 PROMPT = textwrap.dedent("""\
@@ -40,7 +38,6 @@ def extract_citations(text):
 
 
 def normalize(text):
-    # non-breaking / special hyphens -> plain hyphen, collapse whitespace
     text = text.replace("\u2011", "-").replace("\u2010", "-").replace("\u2013", "-")
     return re.sub(r"\s+", " ", text).strip()
 
