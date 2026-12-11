@@ -13,15 +13,19 @@
 
 ## Overview
 
-I built `opsgraph-rag` to explore how different retrieval strategies can work together to answer questions over engineering documentation.
+## Overview
 
-A conventional RAG pipeline often relies on semantic similarity to retrieve relevant documents. However, engineering knowledge is not always contained in a single document. Questions about service ownership, dependencies, incidents, and their impact can require connecting information across multiple sources.
+Engineering knowledge is rarely isolated to a single document. Understanding why a service failed, which systems depend on it, who owns those systems, or what an incident affected often requires connecting information scattered across multiple sources.
 
-To address this, I combined dense retrieval, BM25, and graph-based retrieval into a single pipeline.
+This is the problem I explored with `opsgraph-rag`.
 
-The system also includes query routing, role-based document filtering, Reciprocal Rank Fusion, citation validation, and evidence-based abstention.
+I built a retrieval system around a fictional engineering organization to investigate how hybrid retrieval, graph relationships, and role-based access control can work together. Rather than treating every query the same way, the system can route queries to graph retrieval when relationships matter, combine retrieval signals using weighted RRF, and restrict results based on the requesting user's role.
 
-The goal was not just to build another RAG chatbot. I wanted to understand how retrieval quality, access control, and answer grounding affect the reliability of a knowledge retrieval system.
+The corpus consists of 128 Markdown documents, 124 of which were rewritten into natural prose using an LLM while preserving their underlying facts. This makes the dataset relatively clean and consistent compared with real-world engineering documentation, which often contains outdated information, inconsistent terminology, incomplete records, and conflicting content. As a result, the current evaluation does not fully capture the challenges of retrieving information from noisy production documentation.
+
+I also wanted to measure whether these components actually improve retrieval and whether the system can avoid exposing documents that a user should not access.
+
+The result is a RAG system with separate retrieval and generation evaluations, explicit security checks, citation validation, and abstention behavior.
 
 ## What It Can Do
 
