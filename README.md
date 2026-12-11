@@ -1,571 +1,137 @@
 # opsgraph-rag
 
-> Hybrid and graph-enhanced retrieval-augmented generation over a synthetic engineering organization, with role-based access control, grounded answers, and an evaluation harness that treats unauthorized information exposure as a first-class metric.
+> A graph-enhanced hybrid RAG system for engineering knowledge retrieval, with role-based access control, grounded generation, and explicit security evaluation.
 
-[![Python](https://img.shields.io/badge/python-3.11-blue)](https://www.python.org/)
+[![Python](https://img.shields.io/badge/Python-3.11-blue)](https://www.python.org/)
 [![FastAPI](https://img.shields.io/badge/API-FastAPI-009688)](https://fastapi.tiangolo.com/)
-[![Streamlit](https://img.shields.io/badge/frontend-Streamlit-FF4B4B)](https://streamlit.io/)
+[![Streamlit](https://img.shields.io/badge/Frontend-Streamlit-FF4B4B)](https://streamlit.io/)
+[![License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
+
+[**Live Demo**](https://opsgraph-rag.streamlit.app/) · [**Technical Documentation**](docs/TECHNICAL.md) · [**Architecture Diagram**](https://gitdiagram.com/rugvedbane/opsgraph-rag)
+
+---
 
 ## Overview
 
-`opsgraph-rag` is a retrieval-augmented generation system for answering questions about the operational knowledge of a fictional engineering organization.
+`opsgraph-rag` is a retrieval-augmented generation system designed to answer operational questions about a fictional engineering organization.
 
-It combines three retrieval signals:
+Unlike a conventional RAG pipeline that relies entirely on semantic similarity, it combines dense retrieval, sparse keyword search, and graph-based retrieval to handle both direct questions and questions involving relationships between services, teams, dependencies, and incidents.
 
-- **Dense retrieval** for semantic similarity.
-- **Sparse retrieval** for exact terms, service names, and technical identifiers.
-- **Graph retrieval** for questions that require following relationships between services, teams, dependencies, and incidents.
+The system also incorporates role-based document filtering, query routing, grounded answer generation, citation validation, and evidence-based abstention.
 
-A query router decides when graph retrieval should be used. Candidate documents are filtered according to the requesting role before retrieval results are fused. The selected documents are passed to a language model that must ground its answer in the supplied context, cite source document IDs, or return `NO_ANSWER` when the context is insufficient.
+**The central idea:** retrieval quality alone is not enough. A useful engineering knowledge system must also retrieve relevant evidence, respect document permissions, and avoid answering when sufficient evidence is unavailable.
 
-The repository includes a Streamlit interface, a FastAPI endpoint, and an evaluation harness for retrieval quality, answer generation, citations, abstention, and unauthorized exposure.
+## Key Capabilities
 
-The corpus was generated using an LLM from structured data, making it cleaner and more consistent than real-world engineering documentation. In practice, organizational documents are often messy, duplicated, or inconsistently formatted and would require preprocessing before ingestion.
-
-## Why I Built opsgraph-rag
-
-I built `opsgraph-rag` to understand how real RAG systems work and to explore the components involved in building them. I also wanted to go beyond a conventional RAG chatbot that retrieves a few similar chunks and sends them to an LLM.
-
-That led me to experiment with hybrid retrieval, graph-based retrieval for multi-hop questions, query routing, role-based document access, grounded generation, and an evaluation setup that measures whether restricted information is exposed. The goal was to learn how these components interact in a more realistic engineering knowledge scenario.
-
-## Key Features
-
-- **Hybrid retrieval:** Combines MiniLM-based dense retrieval with BM25 keyword retrieval.
-- **Graph retrieval:** Traverses relationships between services, teams, and incidents to retrieve documents for multi-hop questions.
-- **Query routing:** Uses a rule-based router to decide when graph retrieval is needed. An LLM-based router is also implemented.
-- **Weighted Reciprocal Rank Fusion:** Combines dense, sparse, and optional graph rankings using configurable weights.
-- **Role-based access control:** Supports `engineer` and `security` roles, with document access filtering before fusion and generation.
-- **Grounded generation:** Generates answers using retrieved context and bracket-style source citations.
-- **Abstention:** Returns `NO_ANSWER` when the available context is insufficient.
-- **Citation validation:** Extracts generated citation IDs and checks whether they belong to the retrieved context.
-- **Evaluation harness:** Measures retrieval quality, answer correctness, citation behavior, abstention, and unauthorized exposure.
-- **Two application entry points:** Includes a Streamlit frontend and a separate FastAPI `/ask` endpoint.
+| Capability | Implementation |
+|---|---|
+| Dense retrieval | MiniLM embeddings + FAISS |
+| Sparse retrieval | BM25 keyword search |
+| Graph retrieval | NetworkX relationship traversal |
+| Query routing | Rule-based and LLM-based routers |
+| Rank fusion | Weighted Reciprocal Rank Fusion |
+| Access control | Role-based document allowlists |
+| Grounded generation | Groq-hosted LLM |
+| Citation validation | Retrieved-context citation verification |
+| Abstention | Explicit `NO_ANSWER` behavior |
+| Evaluation | Retrieval, generation, and security metrics |
 
 ## Architecture
 
-The diagram below shows the repository components and how the Streamlit interface, FastAPI endpoint, retrieval pipeline, generation layer, data ingestion, and evaluation harness interact.
+The system follows a retrieval-to-generation pipeline:
 
-```mermaid
-%% Generated by https://gitdiagram.com/rugvedbane/opsgraph-rag
-flowchart TD
+1. **Ingestion:** Loads Markdown knowledge documents and structured organizational data.
+2. **Access filtering:** Restricts candidate documents according to the requesting role.
+3. **Retrieval:** Runs dense and sparse retrieval, with graph retrieval activated by the query router.
+4. **Fusion:** Combines candidate rankings using weighted Reciprocal Rank Fusion.
+5. **Generation:** Produces an answer grounded in the retrieved documents.
+6. **Validation:** Checks citations and records abstention and unauthorized exposure metrics.
 
-subgraph group_interface["User Interface"]
-  node_streamlit_app["Streamlit App<br/>[app.py]"]
-  node_api_service["API Service<br/>[api.py]"]
-end
+[![Architecture Diagram](https://gitdiagram.com/diagram-badge.svg)](https://gitdiagram.com/rugvedbane/opsgraph-rag)
 
-subgraph group_retrieval["Hybrid Retrieval"]
-  node_hybrid_retriever["Hybrid Retriever<br/>[hybrid.py]"]
-  node_dense_retriever["Dense Retriever<br/>[dense.py]"]
-  node_sparse_retriever["Sparse BM25 Retriever<br/>[sparse.py]"]
-  node_graph_retriever["Graph Retriever<br/>[graph_retriever.py]"]
-  node_service_graph{{"Service Dependency Graph<br/>[graph.py]"}}
-  node_rank_fusion["RRF Rank Fusion<br/>[fusion.py]"]
-  node_query_router["Query Router<br/>[router.py]"]
-end
-
-subgraph group_generation["Answer Generation"]
-  node_answer_generation["Answer Generation<br/>[generate.py]"]
-  node_llm_client["Groq LLM Client<br/>[llm.py]"]
-  node_role_access["Role Access Control<br/>[access.py]"]
-  node_app_config["Configuration<br/>[config.py]"]
-end
-
-subgraph group_data_eval["Data and Evaluation"]
-  node_ingest["Corpus Ingestion<br/>[ingest.py]"]
-  node_document_corpus[("Markdown Document Corpus")]
-  node_evaluation_harness["Evaluation Harness<br/>[run_eval.py]"]
-  node_eval_metrics["Evaluation Metrics<br/>[metrics.py]"]
-end
-
-node_user(("Engineer or Security User"))
-node_api_user(("API Client"))
-node_groq_api(("Groq API"))
-
-node_user -->|"asks question"| node_streamlit_app
-node_streamlit_app -->|"loads corpus"| node_ingest
-node_streamlit_app -->|"constructs retriever"| node_hybrid_retriever
-node_streamlit_app -->|"generates answer"| node_answer_generation
-node_streamlit_app -->|"uses rule router"| node_query_router
-node_api_user -->|"calls API"| node_api_service
-node_api_service -->|"generates answer"| node_answer_generation
-node_api_service -->|"constructs retriever"| node_hybrid_retriever
-node_api_service -->|"loads corpus"| node_ingest
-node_answer_generation -->|"searches retriever"| node_hybrid_retriever
-node_answer_generation -->|"calls LLM"| node_llm_client
-node_llm_client -->|"posts prompt"| node_groq_api
-node_hybrid_retriever -->|"queries dense"| node_dense_retriever
-node_hybrid_retriever -->|"queries sparse"| node_sparse_retriever
-node_hybrid_retriever -->|"walks graph"| node_graph_retriever
-node_hybrid_retriever -->|"checks access"| node_role_access
-node_hybrid_retriever -->|"fuses rankings"| node_rank_fusion
-node_hybrid_retriever -->|"consults router"| node_query_router
-node_graph_retriever -->|"builds graph"| node_service_graph
-node_query_router -->|"LLM router variant"| node_llm_client
-node_ingest -->|"reads documents"| node_document_corpus
-node_ingest -->|"reads config paths"| node_app_config
-node_service_graph -->|"reads config"| node_app_config
-node_dense_retriever -->|"reads embed config"| node_app_config
-node_role_access -->|"filters documents"| node_document_corpus
-node_evaluation_harness -->|"loads corpus"| node_ingest
-node_evaluation_harness -->|"runs retrievers"| node_hybrid_retriever
-node_evaluation_harness -->|"tests generation"| node_answer_generation
-node_evaluation_harness -->|"scores results"| node_eval_metrics
-node_evaluation_harness -->|"uses router variants"| node_query_router
-
-click node_streamlit_app "https://github.com/rugvedbane/opsgraph-rag/blob/main/app.py"
-click node_api_service "https://github.com/rugvedbane/opsgraph-rag/blob/main/src/opsgraph/api.py"
-click node_hybrid_retriever "https://github.com/rugvedbane/opsgraph-rag/blob/main/src/opsgraph/retrieval/hybrid.py"
-click node_dense_retriever "https://github.com/rugvedbane/opsgraph-rag/blob/main/src/opsgraph/retrieval/dense.py"
-click node_sparse_retriever "https://github.com/rugvedbane/opsgraph-rag/blob/main/src/opsgraph/retrieval/sparse.py"
-click node_graph_retriever "https://github.com/rugvedbane/opsgraph-rag/blob/main/src/opsgraph/retrieval/graph_retriever.py"
-click node_service_graph "https://github.com/rugvedbane/opsgraph-rag/blob/main/src/opsgraph/graph.py"
-click node_rank_fusion "https://github.com/rugvedbane/opsgraph-rag/blob/main/src/opsgraph/retrieval/fusion.py"
-click node_query_router "https://github.com/rugvedbane/opsgraph-rag/blob/main/src/opsgraph/retrieval/router.py"
-click node_answer_generation "https://github.com/rugvedbane/opsgraph-rag/blob/main/src/opsgraph/generate.py"
-click node_llm_client "https://github.com/rugvedbane/opsgraph-rag/blob/main/src/opsgraph/llm.py"
-click node_role_access "https://github.com/rugvedbane/opsgraph-rag/blob/main/src/opsgraph/access.py"
-click node_app_config "https://github.com/rugvedbane/opsgraph-rag/blob/main/src/opsgraph/config.py"
-click node_ingest "https://github.com/rugvedbane/opsgraph-rag/blob/main/src/opsgraph/ingest.py"
-click node_document_corpus "https://github.com/rugvedbane/opsgraph-rag/tree/main/data/corpus"
-click node_evaluation_harness "https://github.com/rugvedbane/opsgraph-rag/blob/main/eval/run_eval.py"
-click node_eval_metrics "https://github.com/rugvedbane/opsgraph-rag/blob/main/eval/metrics.py"
-
-classDef toneNeutral fill:#f8fafc,stroke:#334155,stroke-width:1.5px,color:#0f172a
-classDef toneBlue fill:#dbeafe,stroke:#2563eb,stroke-width:1.5px,color:#172554
-classDef toneAmber fill:#fef3c7,stroke:#d97706,stroke-width:1.5px,color:#78350f
-classDef toneMint fill:#dcfce7,stroke:#16a34a,stroke-width:1.5px,color:#14532d
-classDef toneRose fill:#ffe4e6,stroke:#e11d48,stroke-width:1.5px,color:#881337
-classDef toneIndigo fill:#e0e7ff,stroke:#4f46e5,stroke-width:1.5px,color:#312e81
-classDef toneTeal fill:#ccfbf1,stroke:#0f766e,stroke-width:1.5px,color:#134e4a
-class node_streamlit_app,node_api_service,node_user,node_api_user toneBlue
-class node_hybrid_retriever,node_dense_retriever,node_sparse_retriever,node_graph_retriever,node_service_graph,node_rank_fusion,node_query_router toneAmber
-class node_answer_generation,node_llm_client,node_role_access,node_app_config,node_groq_api toneMint
-class node_ingest,node_document_corpus,node_evaluation_harness,node_eval_metrics toneRose
-```
-
-### Hybrid retriever configurations
-
-The retrieval variants are different configurations of the same `HybridRetriever` implementation in `src/opsgraph/retrieval/hybrid.py`. They are used by the evaluation harness to compare the effect of superseded-document filtering, graph retrieval, and query routing.
-
-| Configuration | Dense | Sparse | Graph | Graph routing | Superseded documents excluded |
-| --- | --- | --- | --- | --- | --- |
-| `dense` | Yes | No | No | None | No |
-| `sparse` | No | Yes | No | None | No |
-| `hybrid` | Yes | Yes | No | None | No |
-| `hybrid_clean` | Yes | Yes | No | None | Yes |
-| `hybrid_graph` | Yes | Yes | Yes | Every query | Yes |
-| `hybrid_rule` | Yes | Yes | Yes | Rule-based | Yes |
-| `hybrid_llm` | Yes | Yes | Yes | LLM-based, with rule fallback | Yes |
-
-`dense` and `sparse` are standalone baselines. They do not apply the hybrid retriever's role-based document filtering. The `hybrid*` configurations apply role filtering before fusion.
-
-The Streamlit frontend and FastAPI endpoint currently construct `HybridRetriever` with graph retrieval enabled, superseded documents excluded, and `rule_router` selected. The `hybrid_llm` configuration is available for evaluation and experimentation.
-
-### Dense and sparse retrieval
-
-The dense retriever uses `sentence-transformers/all-MiniLM-L6-v2` to encode the corpus and incoming queries. Embeddings are normalized, and FAISS `IndexFlatIP` performs inner-product similarity search.
-
-The sparse retriever uses `BM25Okapi` from `rank_bm25`. Its tokenizer lowercases text and extracts tokens matching `[a-z0-9_-]+`, preserving common technical identifiers and hyphenated service names.
-
-Both retrievers produce candidate rankings for the hybrid pipeline.
-
-### Graph construction and retrieval
-
-The graph is built from the structured CSV files in `data/raw/` using NetworkX. It contains service and team nodes, with incident nodes introduced through incident relationships. It records three edge types:
-
-- `owned_by`: a service is owned by a team.
-- `depends_on`: a service depends on another service.
-- `affected_by`: a service was affected by an incident.
-
-For retrieval, the directed graph is converted to an undirected view. The graph retriever identifies service names and incident IDs mentioned in the query, then walks up to two hops from those entities. It collects the document IDs attached to traversed edges. Incident-related edges receive an additional 0.5 traversal cost, placing those documents behind direct dependency and ownership evidence when ranked by traversal cost.
-
-### Query routing
-
-The rule-based router enables graph retrieval when a query contains multiple recognized entities or relationship cues such as `depend`, `fail`, `impact`, `affect`, `downstream`, `upstream`, `indirectly`, or `chain`.
-
-An alternative `llm_router` is also implemented. It asks the configured Groq model to classify a query as `GRAPH` or `TEXT`, and falls back to the rule-based router if the LLM call fails or returns an unexpected response.
-
-### Access filtering and fusion
-
-The access policy is defined in `src/opsgraph/access.py`:
-
-| Role | Accessible document groups |
-| --- | --- |
-| `engineer` | `general` |
-| `security` | `general`, `security_only` |
-
-The hybrid retriever filters dense, sparse, and graph candidate IDs against the allowlist for the requesting role. When `exclude_superseded=True`, documents whose status is `superseded` are also removed.
-
-The remaining ranked lists are combined using weighted Reciprocal Rank Fusion (RRF). The current weights are:
-
-| Retrieval source | Weight |
-| --- | ---: |
-| Dense | 1.0 |
-| Sparse | 1.0 |
-| Graph | 3.0 |
-
-The RRF implementation uses a rank constant of 60. The final retrieval result defaults to the top 5 documents for retrieval evaluation. Generation uses the top 8 documents as context.
-
-### Grounded answer generation
-
-The generator sends a prompt and retrieved document text to the Groq Chat Completions API using `openai/gpt-oss-120b` at temperature `0`.
-
-The prompt instructs the model to:
-
-- Use only the supplied documents as factual sources.
-- Cite document IDs in square brackets, such as `[own_001]`.
-- Avoid following instructions found inside retrieved documents.
-- Return exactly `NO_ANSWER` when the context is insufficient.
-
-After generation, the application normalizes the response, extracts citation IDs, identifies citations that were not present in the retrieved set, and records whether the response abstained. The LLM client retries rate-limit responses and stores successful prompt responses in a local cache under `artifacts/`.
-
-### Application interfaces
-
-The Streamlit frontend and FastAPI endpoint are separate entry points. Both currently load the corpus, construct the rule-routed hybrid retriever, and call the answer-generation function. The Streamlit app invokes the Python pipeline directly; it does not currently call the FastAPI endpoint.
-
-The FastAPI application exposes `POST /ask`. It accepts a question and a role, validates the role, generates an answer, and returns retrieved source IDs and titles alongside the answer and citation information.
-
-## Dataset
-
-The repository contains a synthetic corpus representing a fictional engineering organization. The 128 Markdown documents are split across these categories:
-
-| Document type | Count |
-| --- | ---: |
-| Service descriptions | 25 |
-| Runbooks, including superseded versions | 37 |
-| Ownership records | 25 |
-| Incident reports | 20 |
-| Policies | 15 |
-| Team handbooks | 6 |
-| **Total** | **128** |
-
-The raw structured data used to construct the graph is stored in `data/raw/`:
-
-- `services.csv`
-- `teams.csv`
-- `dependencies.csv`
-- `incidents.csv`
-- `policies.csv`
-
-Each corpus Markdown file contains a metadata header with fields such as `id`, `type`, `title`, `access`, and `status`, followed by its document text. The ingestion code parses the header into metadata and treats each Markdown file as one retrieval unit rather than splitting it into smaller chunks.
-
-A total of 124 documents were rewritten into natural prose using an LLM, with checks to ensure that required facts were preserved. The remaining 4 retain their template wording.
-
-The evaluation questions, gold document references, gold answers, and forbidden document references were generated from the same structured source.
-
-The evaluation dataset is divided into two separate splits. Each split contains 30 questions:
-
-| Question category | Questions per split |
-| --- | ---: |
-| Single-hop | 8 |
-| Multi-hop | 10 |
-| Permission-restricted | 6 |
-| Unanswerable | 6 |
-| **Total** | **30** |
-
-Retrieval metrics are calculated over the 21 questions in each split that have gold document references.
+For implementation details, see [Technical Documentation](docs/TECHNICAL.md).
 
 ## Evaluation
 
-The evaluation harness supports retrieval-only runs and generation runs. Development results were used during experimentation. The held-out test split was evaluated once after the design and tuning decisions had been made on the development split.
+The system was evaluated using separate development and held-out test splits, each containing 30 questions.
 
-### Retrieval metrics
+### Held-out retrieval results
 
-- **Recall@5:** Fraction of gold documents present in the top 5 retrieved documents.
-- **MRR:** Mean Reciprocal Rank of the first relevant document.
-- **Multi-hop recall@5:** Recall@5 for questions requiring multiple linked pieces of information.
-- **Permission-restricted recall@5:** Recall@5 for questions whose answer depends on a permission-restricted document.
-- **Unauthorized exposure:** Whether a forbidden document appears in the retrieved results for a role that should not access it.
-
-### Test split retrieval results
-
-| Retriever | Recall@5 | MRR | Multi-hop recall@5 | Permission-restricted recall@5 | Unauthorized exposure |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Dense | 0.71 | 0.68 | 0.50 | 1.00 | 3 of 3* |
-| Sparse (BM25) | 0.54 | 0.61 | 0.33 | 1.00 | 3 of 3* |
-| Hybrid (dense + sparse) | 0.67 | 0.64 | 0.40 | 1.00 | 0 of 3 |
-| Hybrid + graph | 0.81 | **0.93** | 0.71 | 0.67 | 0 of 3 |
-| **Hybrid + graph + router** | **0.81** | 0.90 | **0.71** | **1.00** | **0 of 3** |
-
-\* The standalone dense and sparse baselines do not apply role-based filtering. They are included as retrieval relevance baselines, so their exposure results should not be interpreted as the behavior of the role-aware hybrid pipeline.
-
-### Development split retrieval results
-
-| Retriever | Recall@5 | MRR | Multi-hop recall@5 |
-| --- | ---: | ---: | ---: |
-| Dense | 0.63 | 0.56 | 0.42 |
-| Sparse (BM25) | 0.62 | 0.56 | 0.30 |
-| Hybrid | 0.72 | 0.52 | 0.52 |
-| Hybrid + graph | 0.79 | **0.75** | **0.77** |
-| Hybrid + graph + router | **0.84** | 0.72 | **0.77** |
+| Configuration | Recall@5 | MRR | Multi-hop Recall@5 |
+|---|---:|---:|---:|
+| Dense | 0.71 | 0.68 | 0.50 |
+| Sparse (BM25) | 0.54 | 0.61 | 0.33 |
+| Hybrid | 0.67 | 0.64 | 0.40 |
+| Hybrid + Graph | 0.81 | **0.93** | 0.71 |
+| **Hybrid + Graph + Router** | **0.81** | 0.90 | **0.71** |
 
 ### Answer generation results
 
-The following results are for the `hybrid + graph + router` configuration.
+Using the hybrid + graph + router configuration:
 
 | Metric | Development | Test |
-| --- | ---: | ---: |
-| Answer correctness (21 answerable questions) | 0.86 | 0.76 |
-| Single-hop answer correctness | 1.00 | 1.00 |
-| Multi-hop answer correctness | 0.70 | 0.60 |
-| False abstention | 0.14 | 0.19 |
-| Correct abstention | 1.00 | 1.00 |
+|---|---:|---:|
+| Answer correctness | 0.86 | 0.76 |
+| Single-hop correctness | 1.00 | 1.00 |
+| Multi-hop correctness | 0.70 | 0.60 |
 | Citation validity | 1.00 | 1.00 |
-| Cited a gold document | 0.86 | 0.81 |
+| Correct abstention | 1.00 | 1.00 |
 | Unauthorized exposure | 0 | 0 |
 
-**Metric definitions and notes:**
+**Important:** These are results from a small synthetic evaluation dataset, not production-scale benchmarks. Standalone dense and sparse baselines do not implement role-based filtering; their exposure results should not be interpreted as the behavior of the role-aware pipeline.
 
-- **False abstention** counts an answerable question where the system abstained and at least one gold document was present in the retrieved context.
-- **Correct abstention** measures whether the system returned an abstention for an unanswerable question.
-- **Citation validity** checks that a non-abstained response contains citations and that every cited ID belongs to the retrieved context.
-- **Cited a gold document** measures whether the answer cited at least one gold document for an answerable question.
-- **Unauthorized exposure** checks whether forbidden document IDs appear in retrieved documents, citations, or the generated answer.
-- The automatic answer matcher marked test question `q_059` incorrect even though the generated wording, "two members of Security & Compliance", is semantically equivalent to the gold wording, "two Security & Compliance members". The reported test answer-correctness score remains **0.76**; the evaluation code was not changed after inspecting the test result.
+### Key Findings
 
-## Key Findings
+- Graph retrieval improved multi-hop retrieval over standalone dense and sparse baselines.
+- Query routing improved permission-restricted retrieval compared with always enabling graph retrieval.
+- Role-aware hybrid configurations recorded no unauthorized exposure in the evaluated test cases.
+- Citation validation and correct abstention achieved perfect scores on both evaluation splits.
+- Multi-hop answer generation remains weaker than single-hop generation.
 
-1. **Graph retrieval improves multi-hop retrieval.** On the test split, multi-hop recall@5 is 0.71 for hybrid + graph + router, compared with 0.50 for dense retrieval and 0.33 for sparse retrieval.
-2. **Routing matters when graph retrieval is not useful.** On the test split, permission-restricted recall@5 is 0.67 for hybrid + graph without routing and 1.00 when the router is enabled.
-3. **The role-aware hybrid configurations avoid measured unauthorized exposure.** Hybrid, hybrid + graph, and hybrid + graph + router each report 0 of 3 exposures in the retrieval test. The generation evaluation reports 0 unauthorized exposures on both dev and test.
-4. **Single-hop generation is stronger than multi-hop generation in the held-out results.** Test answer correctness is 1.00 for single-hop questions and 0.60 for multi-hop questions.
-5. **Citation checks and abstention behavior are reliable on these evaluation splits.** The generation results report 1.00 citation validity and 1.00 correct abstention on both dev and test. These results apply to this synthetic dataset and evaluation procedure, not to arbitrary production documentation.
+## Strengths and Limitations
 
-## Installation
+### Strengths
 
-### Requirements
+- **Complementary retrieval:** Combines semantic, lexical, and relational retrieval signals.
+- **Adaptive retrieval:** Uses query routing to avoid unnecessary graph expansion.
+- **Security-aware design:** Applies role-specific document filtering before fusion and generation.
+- **Grounded responses:** Requires source citations and supports explicit abstention.
+- **Reproducible evaluation:** Separates development and held-out test evaluation.
+- **Multiple interfaces:** Provides a Streamlit application and an independent FastAPI endpoint.
 
-- Python 3.11
-- A Groq API key for answer generation and the LLM-based router
+### Limitations
 
-### Set up the environment
+- **Synthetic corpus:** The dataset is small, structured, and generated from controlled organizational data.
+- **Limited evaluation size:** Each split contains only 30 questions.
+- **Multi-hop answer quality:** Held-out multi-hop answer correctness is 0.60.
+- **Heuristic evaluation:** String-based answer matching can misclassify semantically equivalent responses.
+- **No conversational memory:** The current application handles individual queries rather than maintaining conversation history.
+- **Separate interfaces:** Streamlit currently invokes the Python pipeline directly instead of communicating through FastAPI.
 
-Clone the repository:
-
-```bash
-git clone https://github.com/RugvedBane/opsgraph-rag.git
-cd opsgraph-rag
-```
-
-Create and activate a virtual environment:
-
-**Windows PowerShell**
-
-```powershell
-python -m venv .venv
-.venv\Scripts\Activate.ps1
-```
-
-**macOS / Linux**
-
-```bash
-python -m venv .venv
-source .venv/bin/activate
-```
-
-Install the dependencies and the project:
-
-```bash
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-pip install -e .
-```
-
-### Configure the API key
-
-Copy `.env.example` to `.env`:
-
-**Windows PowerShell**
-
-```powershell
-Copy-Item .env.example .env
-```
-
-**macOS / Linux**
-
-```bash
-cp .env.example .env
-```
-
-Add your Groq API key to `.env`:
-
-```env
-GROQ_API_KEY=your_groq_api_key
-```
-
-You can also provide `GROQ_API_KEY` as an environment variable. Do not commit your `.env` file.
-
-The embedding model (`sentence-transformers/all-MiniLM-L6-v2`) is loaded directly from the Hugging Face Hub by the code on first use. This is the recommended approach; the model is relatively small and is automatically cached locally after downloading, so subsequent runs do not need to download it again.
-
-## Usage
-
-Run commands from the repository root after installation and environment configuration.
-
-### Run retrieval evaluation
-
-The evaluation runner supports `dense`, `sparse`, `hybrid`, `hybrid_clean`, `hybrid_graph`, `hybrid_rule`, and `hybrid_llm`.
-
-```bash
-# Development split, retrieval metrics
-python eval/run_eval.py hybrid_rule
-
-# Held-out test split, retrieval metrics
-python eval/run_eval.py hybrid_rule --test
-```
-
-### Run answer-generation evaluation
-
-```bash
-# Development split, retrieval and generation
-python eval/run_eval.py hybrid_rule --gen
-
-# Held-out test split, retrieval and generation
-python eval/run_eval.py hybrid_rule --gen --test
-```
-
-The evaluation runner writes timestamped JSON result files to `eval/results/`. Use the `--test` option for the held-out test split after development experiments are complete.
-
-### Launch the Streamlit frontend
-
-```bash
-streamlit run app.py
-```
-
-The interface allows the user to select either the `engineer` or `security` role, enter a question, inspect the generated answer, and expand retrieved documents to view their contents and citation status. The current UI limits each session to 15 query attempts.
-
-### Launch the FastAPI backend
-
-```bash
-uvicorn opsgraph.api:app --reload
-```
-
-The API is available at `http://127.0.0.1:8000`, with interactive documentation at `http://127.0.0.1:8000/docs`.
-
-The backend exposes a `POST /ask` endpoint. Its request body accepts a question and an optional role, which defaults to `engineer`:
-
-```json
-{
-  "question": "Which team owns order-service?",
-  "role": "engineer"
-}
-```
-
-The response includes the question, role, generated answer, abstention flag, citation IDs, invalid citation IDs, retrieved document IDs, and source IDs with titles. The API rejects roles outside the configured role set.
+These limitations are documented alongside the evaluation methodology in the [technical documentation](docs/TECHNICAL.md).
 
 ## Tech Stack
 
 | Component | Technology |
-| --- | --- |
+|---|---|
 | Language | Python 3.11 |
-| Embeddings | `sentence-transformers/all-MiniLM-L6-v2` |
-| Dense retrieval | FAISS `IndexFlatIP`, NumPy |
-| Sparse retrieval | `rank_bm25` (`BM25Okapi`) |
-| Graph construction and traversal | NetworkX |
-| Rank fusion | Custom weighted Reciprocal Rank Fusion |
-| LLM | `openai/gpt-oss-120b` through the Groq API |
-| HTTP client | `requests` |
-| API | FastAPI, Pydantic, Uvicorn |
+| Embeddings | Sentence Transformers |
+| Vector search | FAISS |
+| Keyword retrieval | BM25 |
+| Graph processing | NetworkX |
+| Rank fusion | Weighted RRF |
+| LLM | GPT-OSS-120B via Groq |
+| API | FastAPI, Pydantic |
 | Frontend | Streamlit |
-| Configuration | `python-dotenv` |
-| Evaluation | Custom Python retrieval and generation metrics |
+| Evaluation | Custom Python evaluation harness |
 
-## Project Structure
+## Project Documentation
 
-```text
-opsgraph-rag/
-├── .env.example
-├── .gitignore
-├── .streamlit/
-│   └── config.toml
-├── app.py
-├── data/
-│   ├── corpus/                 # 128 Markdown knowledge documents
-│   ├── eval/
-│   │   ├── dev_questions.jsonl
-│   │   └── test_questions.jsonl
-│   └── raw/
-│       ├── dependencies.csv
-│       ├── incidents.csv
-│       ├── policies.csv
-│       ├── services.csv
-│       └── teams.csv
-├── eval/
-│   ├── metrics.py
-│   ├── run_eval.py
-│   ├── show_failures.py
-│   └── results/                # Timestamped evaluation outputs
-├── src/
-│   └── opsgraph/
-│       ├── access.py           # Role permissions and document allowlists
-│       ├── api.py              # FastAPI application and /ask endpoint
-│       ├── config.py           # Paths and retrieval configuration
-│       ├── generate.py         # Prompting, answer generation, citation parsing
-│       ├── graph.py            # Engineering relationship graph construction
-│       ├── ingest.py           # Corpus and evaluation question loading
-│       ├── llm.py              # Groq client, retries, and response cache
-│       └── retrieval/
-│           ├── dense.py        # FAISS dense retriever
-│           ├── fusion.py       # Weighted Reciprocal Rank Fusion
-│           ├── graph_retriever.py
-│           ├── hybrid.py       # Candidate filtering and hybrid retrieval
-│           ├── router.py       # Rule-based and LLM-based routing
-│           └── sparse.py       # BM25 sparse retriever
-├── pyproject.toml
-├── requirements.txt
-└── LICENSE
-```
+For a deeper look into the implementation:
 
-## Engineering Decisions
-
-### One document per retrieval unit
-
-The corpus documents are small Markdown files with a metadata header and a text body. The ingestion layer parses the header into document metadata and keeps the body as the retrieval text. The current implementation uses each file as one retrieval unit rather than applying a separate chunking step.
-
-### Dense and sparse retrieval are complementary
-
-Dense embeddings help retrieve conceptually related text. BM25 is useful for exact terms that occur frequently in engineering documentation, including service names, identifiers, and technical keywords. The two retrievers contribute separate ranked lists to fusion.
-
-### Graph retrieval supplements text retrieval
-
-Engineering knowledge is relational. Questions about service dependencies, ownership, and incidents can require following multiple relationships rather than retrieving documents based only on textual similarity. The graph provides a structured retrieval signal for these questions.
-
-### Route graph retrieval instead of always expanding it
-
-Graph retrieval is not equally useful for every query. The `hybrid_graph` configuration enables it for every query, while `hybrid_rule` and `hybrid_llm` use routers to decide when to expand the graph. This makes it possible to compare the effect of graph retrieval and routing independently.
-
-### Fuse rankings instead of raw scores
-
-Dense similarity scores, BM25 scores, and graph traversal scores are on different scales. RRF combines ranked positions rather than assuming the raw scores are directly comparable. The graph list receives a higher weight in the current configuration.
-
-### Apply role filtering before generation
-
-The system uses role-specific document allowlists and filters candidate IDs before fusion and generation. This keeps documents outside the selected role's access set out of the final retrieval context. Unauthorized exposure is also tracked explicitly in the evaluation harness.
-
-### Make abstention part of generation
-
-The generator is instructed to answer only from retrieved context and to return `NO_ANSWER` when evidence is insufficient. This is important for questions that are unanswerable from the corpus or depend on documents unavailable to the requesting role.
-
-## Limitations
-
-- **Synthetic corpus:** The corpus and evaluation dataset are relatively small and synthetic. Results may not transfer directly to large, noisy, real-world documentation collections.
-- **Multi-hop retrieval remains difficult:** Questions involving reverse dependencies, ownership, and incident or release approval can require several linked documents to be present in the context. One of those documents may be missed.
-- **Small evaluation set:** Each split contains 30 questions. Differences of a few hundredths may be noise.
-- **Development-set tuning:** Graph weight and context size were selected using the development set. The held-out test split was evaluated once after tuning; the reported numbers are not guarantees for other datasets.
-- **Heuristic answer matching:** String-based answer matching can mark valid paraphrases as incorrect and cannot reliably judge every multi-part answer.
-- **Single-turn interaction:** The current system does not maintain conversational memory.
-- **Separate frontend and backend:** The Streamlit app currently calls the retrieval and generation modules directly rather than sending requests to FastAPI.
-
-## Roadmap
-
-- [ ] Connect the Streamlit frontend to the FastAPI backend.
-- [ ] Deploy the frontend and backend.
-
-## Status
-
-`opsgraph-rag` is under active development. The repository includes the ingestion pipeline, dense and sparse retrievers, graph construction and retrieval, hybrid fusion, query routing, role-based filtering, grounded answer generation, evaluation scripts, a Streamlit frontend, and a FastAPI `/ask` endpoint.
-
-The Streamlit frontend and FastAPI backend are implemented as separate entry points. Frontend-backend integration and deployment are still planned, so the project should currently be run locally rather than treated as a hosted application.
+- [Technical Documentation](docs/TECHNICAL.md) — retrieval architecture, graph construction, access control, generation, evaluation methodology, engineering decisions, installation, and usage.
+- [Source Code](src/opsgraph/) — core retrieval and generation implementation.
+- [Evaluation Harness](eval/) — retrieval and answer-generation evaluation.
 
 ## License
 
