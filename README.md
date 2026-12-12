@@ -13,8 +13,6 @@
 
 ## Overview
 
-## Overview
-
 Engineering knowledge is rarely isolated to a single document. Understanding why a service failed, which systems depend on it, who owns those systems, or what an incident affected often requires connecting information scattered across multiple sources.
 
 This is the problem I explored with `opsgraph-rag`.
