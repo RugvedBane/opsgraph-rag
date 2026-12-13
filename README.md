@@ -11,6 +11,19 @@
 
 ---
 
+
+## System in Action
+
+A walkthrough of opsgraph-rag's retrieval workflow, showcasing hybrid search, graph-based dependency reasoning, role-based access control, and source citations.
+
+*Note: The recording is sped up at selected points to keep the walkthrough concise.*
+
+<div align="center">
+  <video src="https://github.com/user-attachments/assets/809943d2-ca5d-422b-b1fb-e4541dbdfe05" controls width="100%"></video>
+</div>
+
+---
+
 ## Overview
 
 Engineering knowledge is rarely isolated to a single document. Understanding why a service failed, which systems depend on it, who owns those systems, or what an incident affected often requires connecting information scattered across multiple sources.
