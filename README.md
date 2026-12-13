@@ -9,7 +9,6 @@
 
 [Live Demo](https://opsgraph-rag.streamlit.app/) · [Technical Documentation](docs/TECHNICAL.md) · [Architecture Diagram](https://gitdiagram.com/rugvedbane/opsgraph-rag)
 
----
 
 
 ## System in Action
