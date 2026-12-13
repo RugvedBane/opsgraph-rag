@@ -9,10 +9,6 @@ st.set_page_config(
     initial_sidebar_state="collapsed",
 )
 
-# --------------------------------------------------
-# DESIGN SYSTEM
-# --------------------------------------------------
-
 st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
@@ -323,7 +319,7 @@ p {
     color: #1e293b !important;
 }
 
-/* Alerts: prevent Streamlit's default dark backgrounds */
+/* Alerts */
 
 [data-testid="stAlert"] {
     background: #f1f5f9 !important;
@@ -369,23 +365,6 @@ p {
     font-weight: 700;
 }
 
-/* Demo counter */
-
-.counter {
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    border-radius: 9px;
-    padding: 12px 15px;
-    color: #64748b;
-    font-size: 12px;
-    text-align: center;
-}
-
-.counter strong {
-    color: #111827;
-    font-family: 'IBM Plex Mono', monospace;
-}
-
 /* Footer */
 
 .footer {
@@ -426,6 +405,7 @@ p {
 }
 
 /* Force Run Query button text to remain white */
+
 div.stButton > button,
 div.stButton > button p,
 div.stButton > button span {
@@ -433,22 +413,13 @@ div.stButton > button span {
     -webkit-text-fill-color: #ffffff !important;
     opacity: 1 !important;
 }
-
 </style>
 """, unsafe_allow_html=True)
 
 
-# --------------------------------------------------
-# SECRETS
-# --------------------------------------------------
-
 if "GROQ_API_KEY" in st.secrets:
     os.environ["GROQ_API_KEY"] = st.secrets["GROQ_API_KEY"]
 
-
-# --------------------------------------------------
-# IMPORTS
-# --------------------------------------------------
 
 from opsgraph.config import GEN_K
 from opsgraph.generate import generate_answer
@@ -457,23 +428,58 @@ from opsgraph.retrieval.hybrid import HybridRetriever
 from opsgraph.retrieval.router import rule_router
 
 
-# --------------------------------------------------
-# CONFIGURATION
-# --------------------------------------------------
-
 MAX_QUESTIONS = 15
 
-EXAMPLES = [
-    "How often are encryption keys in secrets-vault rotated?",
-    "Which team owns order-service?",
-    "If auth-service fails, which teams own the services that directly depend on it?",
-    "What is the monthly cloud cost of auth-service?",
-]
+
+EXAMPLES = {
+    "Ownership lookup": (
+        "Which team owns order-service?",
+        "engineer",
+    ),
+    "Restricted policy (as engineer)": (
+        "How often are encryption keys in secrets-vault rotated?",
+        "engineer",
+    ),
+    "Restricted policy (as security)": (
+        "How often are encryption keys in secrets-vault rotated?",
+        "security",
+    ),
+    "Not in the documents": (
+        "What is the monthly cloud cost of auth-service?",
+        "engineer",
+    ),
+    "Approval rules": (
+        "How many approvers does a change to config-service need and from which team?",
+        "engineer",
+    ),
+    "Dependency chain": (
+        "Does api-gateway depend on session-store, directly or indirectly? If so, show one dependency chain.",
+        "engineer",
+    ),
+    "Restricted runbook": (
+        "What does the secrets-vault runbook say about emergency unsealing?",
+        "security",
+    ),
+    "Incident approval": (
+        "fraud-detection currently has an active incident. Which team's lead must additionally approve a release of payments-api?",
+        "engineer",
+    ),
+    "Incident root cause": (
+        "What was the root cause of INC-108?",
+        "security",
+    ),
+    "Known limitation (multi-hop)": (
+        "If auth-service fails, which teams own the services that directly depend on it?",
+        "engineer",
+    ),
+}
 
 
-# --------------------------------------------------
-# SYSTEM
-# --------------------------------------------------
+def apply_example():
+    q, r = EXAMPLES[st.session_state.example]
+    st.session_state.question = q
+    st.session_state.role = r
+
 
 @st.cache_resource(show_spinner="Initializing retrieval system...")
 def load_system():
@@ -490,10 +496,6 @@ def load_system():
     return retriever, {d["id"]: d for d in docs}
 
 
-# --------------------------------------------------
-# HEADER
-# --------------------------------------------------
-
 st.markdown("""
 <div class="topbar">
     <div class="brand">
@@ -503,14 +505,10 @@ st.markdown("""
             <div class="brand-version">Knowledge retrieval workspace</div>
         </div>
     </div>
-    <div class="status">
-        <span class="status-dot"></span>
-        Research environment
-    </div>
 </div>
 
 <div class="hero">
-    <div class="eyebrow">Retrieval intelligence / 001</div>
+    <div class="eyebrow">Retrieval intelligence</div>
     <h1>Ask your engineering knowledge.</h1>
     <p>
         Explore interconnected engineering documentation using hybrid
@@ -520,26 +518,22 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 
-# --------------------------------------------------
-# LOAD DATA
-# --------------------------------------------------
 
 retriever, docs_by_id = load_system()
 
 
-# --------------------------------------------------
-# SESSION STATE
-# --------------------------------------------------
-
 if "asked" not in st.session_state:
     st.session_state.asked = 0
 
+if "role" not in st.session_state:
+    st.session_state.role = "engineer"
 
-# --------------------------------------------------
-# WORKSPACE METRICS
-# --------------------------------------------------
+if "question" not in st.session_state:
+    st.session_state.question = ""
+
 
 remaining = MAX_QUESTIONS - st.session_state.asked
+
 
 m1, m2, m3 = st.columns(3)
 
@@ -550,12 +544,11 @@ with m2:
     st.metric("Retrieval architecture", "Hybrid + Graph")
 
 with m3:
-    st.metric("Queries remaining", f"{remaining}/{MAX_QUESTIONS}")
+    st.metric(
+        "Queries remaining",
+        f"{remaining}/{MAX_QUESTIONS}",
+    )
 
-
-# --------------------------------------------------
-# QUERY WORKSPACE
-# --------------------------------------------------
 
 st.markdown("""
 <div class="section-heading">
@@ -564,39 +557,46 @@ st.markdown("""
 </div>
 """, unsafe_allow_html=True)
 
+
 with st.container(border=True):
 
     st.markdown("**Access context**")
 
     role = st.radio(
-        "Select your access role",
+        "Ask as:",
         ["engineer", "security"],
         horizontal=True,
-        help="Security can access restricted policy and incident documents.",
         label_visibility="collapsed",
+        key="role",
     )
 
     st.divider()
 
     st.markdown("**Ask a question**")
 
-    example = st.selectbox(
-        "Example questions",
-        ["Choose an example..."] + EXAMPLES,
-        label_visibility="collapsed",
+    st.selectbox(
+        "Try an example",
+        list(EXAMPLES),
+        index=None,
+        placeholder="Pick an example...",
+        key="example",
+        on_change=apply_example,
     )
 
     question = st.text_input(
-        "Your question",
-        value="" if example == "Choose an example..." else example,
+        "Question",
         placeholder="e.g. Which team owns order-service?",
         label_visibility="collapsed",
+        key="question",
     )
 
     left, right = st.columns([1, 3])
 
     with left:
-        ask = st.button("Run query  →", use_container_width=True)
+        ask = st.button(
+            "Run query  →",
+            use_container_width=True,
+        )
 
     with right:
         st.caption(
@@ -605,10 +605,6 @@ with st.container(border=True):
             f"Limit: {MAX_QUESTIONS} queries"
         )
 
-
-# --------------------------------------------------
-# ANSWER GENERATION
-# --------------------------------------------------
 
 if ask:
 
@@ -621,7 +617,9 @@ if ask:
     else:
         st.session_state.asked += 1
 
-        with st.spinner("Searching knowledge base and generating response..."):
+        with st.spinner(
+            "Searching knowledge base and generating response..."
+        ):
 
             r = generate_answer(
                 question,
@@ -631,12 +629,14 @@ if ask:
                 k=GEN_K,
             )
 
+
         st.markdown("""
         <div class="section-heading">
             <span class="section-number">02</span>
             <span class="section-title">Answer</span>
         </div>
         """, unsafe_allow_html=True)
+
 
         if r["abstained"]:
 
@@ -648,6 +648,7 @@ if ask:
         else:
 
             with st.container(border=True):
+
                 st.markdown(
                     '<div class="answer-label">GENERATED RESPONSE</div>',
                     unsafe_allow_html=True,
@@ -655,7 +656,6 @@ if ask:
 
                 st.markdown(r["answer"])
 
-        # Sources
 
         st.markdown("""
         <div class="section-heading">
@@ -664,10 +664,12 @@ if ask:
         </div>
         """, unsafe_allow_html=True)
 
+
         retrieved = r["retrieved"]
 
         if not retrieved:
             st.caption("No source documents were retrieved.")
+
 
         for doc_id in retrieved:
 
@@ -684,20 +686,17 @@ if ask:
                     st.caption("DOCUMENT CONTENT")
 
                 with col2:
+
                     if cited:
                         st.markdown(
                             '<span class="citation-status">✓ CITED</span>',
                             unsafe_allow_html=True,
                         )
+
                     else:
                         st.caption("Retrieved only")
 
                 st.write(doc["text"])
-
-
-# --------------------------------------------------
-# FOOTER
-# --------------------------------------------------
 
 st.markdown("""
 <div class="footer">
